@@ -435,7 +435,10 @@ let rstArm=false;$('rst').addEventListener('click',()=>{if(!rstArm){rstArm=true;
   rstArm=false;S=blank();save();initAll();$('rst').textContent='Start a new home';$('ioStat').textContent='Cleared. Copy a backup first next time if you want to keep the old home.'});
 
 /* ---------- compass ---------- */
-let HEAD=null,LIVE=false,sx=null,sy=null,faceOpen=false;const CMPS=new Set();
+let HEAD=null,LIVE=false,LOCK=null,STARTED=false,sx=null,sy=null,faceOpen=false;const CMPS=new Set(),HBUF=[];
+const IN_FRAME=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const MSG_FRAME='Inside Claude the phone\'s compass sensor is switched off, so the needle cannot move by itself here. Drag it to match your phone\'s compass app. On the website version the needle follows the phone and locks automatically.';
 const LBL=['N','NE','E','SE','S','SW','W','NW'];
 const pol=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[110+r*Math.cos(a),110+r*Math.sin(a)]};
 function arc(r1,r2,a,b){const [x1,y1]=pol(r2,a),[x2,y2]=pol(r2,b),[x3,y3]=pol(r1,b),[x4,y4]=pol(r1,a);return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`}
@@ -447,31 +450,46 @@ function compass(el,o){o=o||{};
   <circle cx="110" cy="110" r="104" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>${tgt}${ticks}${labels}
   <g class="ndl"><polygon points="110,22 119,110 110,100 101,110" fill="#d9730d"/><polygon points="110,198 119,110 110,120 101,110" fill="currentColor" opacity=".35"/></g><circle cx="110" cy="110" r="7" fill="var(--ink)"/></svg>
   <div><div class="read" data-r>—</div><div class="dir" data-d></div><div class="status" data-g></div>
-  <div class="row"><button class="b" data-live>${LIVE?'Live compass on':'Use live compass'}</button></div><p class="muted" data-m>${LIVE?'The needle follows your phone.':'Drag the needle to the direction your phone shows, or use the live compass.'}</p></div></div>`;
+  <div class="status" data-lk></div><div class="row"><button class="b" data-live>${LIVE?'Live compass on':'Use live compass'}</button></div><p class="muted" data-m>${LIVE?'The needle follows your phone. Hold it flat and still to lock.':IN_FRAME?MSG_FRAME:'Drag the needle to the direction your phone shows, or use the live compass.'}</p></div></div>`;
   const svg=el.querySelector('svg'),inst={el,o,upd(){const h=HEAD;el.querySelector('.ndl').setAttribute('transform',`rotate(${h==null?0:h} 110 110)`);el.querySelector('.ndl').style.opacity=h==null?.3:1;
     el.querySelector('[data-r]').textContent=h==null?'—':Math.round(h)+'°';el.querySelector('[data-d]').textContent=h==null?'No direction yet':'Pointing '+Z[sector(h)].n;svg.setAttribute('aria-valuenow',h==null?0:Math.round(h));
-    if(o.guide)el.querySelector('[data-g]').innerHTML=o.guide(h);const lb=el.querySelector('[data-live]');lb.textContent=LIVE?'Live compass on':'Use live compass';lb.disabled=LIVE}};
+    if(o.guide)el.querySelector('[data-g]').innerHTML=o.guide(LIVE&&LOCK!=null?LOCK:h);const lb=el.querySelector('[data-live]');lb.textContent=LIVE?'Live compass on':'Use live compass';lb.disabled=LIVE;
+    el.querySelector('[data-lk]').innerHTML=LIVE?(LOCK!=null?`<span class="tag d">Locked</span> Steady at ${Math.round(LOCK)}°. ${o.target==null?'Tap a Save button.':''}`:'<span class="tag a">Hold still</span> Keep the phone flat and steady for a moment to lock.'):'';
+    el.querySelector('.ndl polygon').setAttribute('fill',LIVE&&LOCK!=null?'#15803d':'#d9730d')}};
   const fromPtr=e=>{if(LIVE)return;const r=svg.getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;setHead((Math.atan2(x,-y)*180/Math.PI+360)%360)};
   let drag=false;svg.addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId);fromPtr(e)});svg.addEventListener('pointermove',e=>{if(drag)fromPtr(e)});svg.addEventListener('pointerup',()=>drag=false);
   svg.addEventListener('keydown',e=>{if(LIVE)return;const st=e.shiftKey?5:1;if(e.key==='ArrowRight'||e.key==='ArrowUp'){setHead(((HEAD||0)+st)%360);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setHead(((HEAD||0)-st+360)%360);e.preventDefault()}});
-  el.querySelector('[data-live]').onclick=()=>startLive(el.querySelector('[data-m]'));
-  CMPS.add(inst);inst.upd();return inst}
+  el.querySelector('[data-live]').onclick=()=>startLive(el.querySelector('[data-m]'),true);
+  CMPS.add(inst);inst.upd();if(!STARTED&&!IN_FRAME&&!IS_IOS)startLive(el.querySelector('[data-m]'),false);return inst}
 function setHead(h){HEAD=h;CMPS.forEach(c=>{if(!c.el.isConnected)CMPS.delete(c);else c.upd()})}
-async function startLive(msg){
-  const fail=t=>{msg.textContent=t};
-  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return fail('The compass was not allowed. Inside Claude, sensors are switched off: open the app from its website link in your phone\'s browser. Meanwhile, drag the needle to match your phone\'s compass app.')}}
-  catch(e){return fail('The live compass is blocked here. Inside Claude, sensors are switched off: open the app from its website link in your phone\'s browser. Meanwhile, drag the needle to match your phone\'s compass app.')}
-  if(typeof DeviceOrientationEvent==='undefined')return fail('This device has no compass sensor. Drag the needle instead.');
-  let got=false;const h=e=>{let hd=null;if(e.webkitCompassHeading!=null)hd=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)hd=(360-e.alpha)%360;if(hd==null)return;
-    const so=(screen.orientation&&screen.orientation.angle)||0;hd=(hd+so)%360;const a=hd*Math.PI/180;
-    if(sx==null){sx=Math.cos(a);sy=Math.sin(a)}else{sx=sx*.8+Math.cos(a)*.2;sy=sy*.8+Math.sin(a)*.2}
-    if(!got){got=true;LIVE=true}setHead((Math.atan2(sy,sx)*180/Math.PI+360)%360)};
-  addEventListener('deviceorientationabsolute',h);addEventListener('deviceorientation',h);
-  msg.textContent='Starting the compass…';
-  setTimeout(()=>{if(!got){removeEventListener('deviceorientationabsolute',h);removeEventListener('deviceorientation',h);fail('No compass signal. Inside Claude, sensors are switched off, and laptops usually have no compass: open the app on your phone from its website link. Meanwhile, drag the needle.')}else msg.textContent='The needle follows your phone. Hold it flat and level.'},2500)}
+function feedHead(hd){const now=performance.now(),a=hd*Math.PI/180;
+  if(sx==null){sx=Math.cos(a);sy=Math.sin(a)}else{sx=sx*.8+Math.cos(a)*.2;sy=sy*.8+Math.sin(a)*.2}
+  const sm=(Math.atan2(sy,sx)*180/Math.PI+360)%360;HBUF.push({t:now,h:sm});while(HBUF.length&&now-HBUF[0].t>2000)HBUF.shift();
+  if(HBUF.length>5&&now-HBUF[0].t>1400){const m=cmean(HBUF.map(x=>x.h)),spread=Math.max(...HBUF.map(x=>adiff(x.h,m)));
+    if(spread<=3)LOCK=m;else if(LOCK!=null&&adiff(sm,LOCK)>6)LOCK=null}else if(LOCK!=null&&adiff(sm,LOCK)>6)LOCK=null;
+  if(!LIVE){LIVE=true;CMPS.forEach(c=>{const m=c.el.querySelector('[data-m]');if(m)m.textContent='The needle follows your phone. Hold it flat and still to lock.'})}
+  setHead(sm)}
+async function startLive(msg,byTap){
+  const fail=t=>{CMPS.forEach(c=>{const m=c.el.querySelector('[data-m]');if(m)m.textContent=t});if(msg)msg.textContent=t;STARTED=false};
+  if(LIVE)return;if(STARTED&&!byTap)return;STARTED=true;
+  if(IN_FRAME&&byTap){/* still try: some hosts allow sensors */}
+  let got=false,src=null;
+  // Android Chrome / Samsung Internet: Generic Sensor API gives a clean absolute heading
+  if('AbsoluteOrientationSensor' in window){try{const sen=new AbsoluteOrientationSensor({frequency:30,referenceFrame:'screen'});
+    sen.addEventListener('reading',()=>{const [x,y,z,w]=sen.quaternion;const vx=2*(x*y-w*z),vy=1-2*(x*x+z*z);got=true;src='sensor';feedHead((Math.atan2(vx,vy)*180/Math.PI+360)%360)});
+    sen.addEventListener('error',()=>{});sen.start()}catch(e){}}
+  if(IS_IOS&&typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    try{const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return fail(IN_FRAME?MSG_FRAME:'Compass permission was refused. Allow motion access for this site in Settings, or drag the needle.')}catch(e){return fail(IN_FRAME?MSG_FRAME:'Tap "Use live compass" to allow the compass.')}}
+  if(typeof DeviceOrientationEvent!=='undefined'){const h=e=>{if(got&&e.type==='deviceorientation'&&!e.webkitCompassHeading)return;let hd=null;
+      if(e.webkitCompassHeading!=null)hd=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)hd=((360-e.alpha)+((screen.orientation&&screen.orientation.angle)||0))%360;
+      if(hd==null||src==='sensor')return;got=true;src='doe';feedHead(hd)};
+    addEventListener('deviceorientationabsolute',h);addEventListener('deviceorientation',h)}
+  if(msg)msg.textContent='Starting the compass…';
+  setTimeout(()=>{if(!got)fail(IN_FRAME?MSG_FRAME:'No compass signal from this device. Laptops usually have none: use your phone, or drag the needle.')},2500)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;
   if(HEAD==null){$('northOut').innerHTML='<p>Set the compass first: drag the needle or use the live compass.</p>';return}
-  const k=b.dataset.save,v=Math.round(HEAD);S.home[k]=v;const inp=document.querySelector(`[data-p="home.${k}"]`);if(inp)inp.value=v;save();northOut()});
+  if(LIVE&&LOCK==null){$('northOut').innerHTML='<p><span class="tag a">Hold still</span> Keep the phone flat and steady until the compass shows Locked, then tap Save.</p>';return}
+  const k=b.dataset.save,v=Math.round(LIVE?LOCK:HEAD);S.home[k]=v;const inp=document.querySelector(`[data-p="home.${k}"]`);if(inp)inp.value=v;save();northOut()});
 
 /* ---------- diagnose ---------- */
 let zone='NE',photos=[],an=null;let sample=null;
