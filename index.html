@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beejmantra Vastu Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm practitioner's instrument — exact, unhurried, respectful of the tradition
+   IDEA: the 9-square Vastu mandala as a working dial; each square is a zone of the home
+   PICTURE: the coloured 3×3 grid, North up; in Priority it becomes a heat map of scores
+   COLOUR and TYPE: white ground, deep ink, saffron accent (Shreem); zone colours as fields; Mukta + Noto Serif Devanagari
+   LAYOUT: three views (Setup, Diagnose, Priority); grid left / panel right; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13120f);--ink:light-dark(#1d1b16,#efebe2);--mut:light-dark(#625d52,#a9a397);--line:light-dark(#e4e0d6,#34312a);--card:light-dark(#f6f4ef,#1c1a16);--acc:#d9730d;--ok:#2f8a4a;--warn:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 8px}
+.sub{color:var(--mut);max-width:70ch}
+.top{border-bottom:1px solid var(--line);padding-bottom:0}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:14px}
+nav.tabs a{flex:none;padding:10px 16px;border-radius:10px 10px 0 0;text-decoration:none;color:var(--mut);font-weight:600;border:1px solid transparent;border-bottom:0}
+nav.tabs a[aria-current=page]{color:var(--ink);background:var(--card);border-color:var(--line)}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+.stickyc{position:sticky;top:12px}
+.cards{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.compass{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin:0 2px 6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;aspect-ratio:1;max-width:500px;width:100%}
+.tile{border:0;border-radius:10px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font:inherit;color:var(--tc);background:var(--tb);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.12);transition:transform .15s}
+.tile b{font-size:clamp(15px,2.3vw,19px);line-height:1.1}
+.tile span{font-size:13px;opacity:.88;line-height:1.25}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed=true]{outline:4px solid var(--acc);outline-offset:3px}
+.pill{font-size:13px;font-weight:700;align-self:flex-end;background:rgba(255,255,255,.8);color:#1d1b16;border-radius:20px;padding:0 8px}
+.hint{color:var(--mut);font-size:14px;margin:10px 0 0;max-width:500px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3 small{font-weight:400;color:var(--mut);font-size:14px;margin-left:6px}
+.muted{color:var(--mut);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.fld{display:grid;gap:2px;font-size:14px;color:var(--mut)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+input,select,textarea{font:16px Mukta,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px}
+button.b,label.b{font:600 16px Mukta,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.p,label.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.b input{position:absolute;width:1px;height:1px;opacity:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:600 15px Mukta;min-width:44px;min-height:40px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;border-left:1px solid var(--line);padding:0 10px}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--mut);background:var(--bg)}
+button.chip{cursor:pointer;min-height:32px;font:13px Mukta}
+button.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.zhead{display:flex;gap:14px;align-items:center}
+.sw{width:50px;height:50px;border-radius:12px;flex:none;border:1px solid var(--line)}
+.q{margin:6px 0 10px;font-size:16px}
+.per{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.per span{min-width:90px;font-size:15px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:70px;height:70px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px}
+.bar em{font-style:normal;text-align:right;white-space:nowrap}
+.tag{font-size:12px;border-radius:12px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.tag.g{background:rgba(47,138,74,.15);color:var(--ok)}.tag.r{background:rgba(192,57,43,.14);color:var(--warn)}.tag.a{background:rgba(217,115,13,.15);color:var(--acc)}
+.checks{display:grid;gap:6px;margin-top:6px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.ck input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:var(--acc);flex:none}
+.ck small{display:block;color:var(--mut);font-size:13px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.sum div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.sum b{display:block;font-size:28px;line-height:1.1}
+.sum span{font-size:13px;color:var(--mut)}
+.mantra{font-family:'Noto Serif Devanagari',serif;font-size:19px;margin:4px 0}
+.status{font-size:14px;color:var(--mut);min-height:1.4em;margin:4px 0 0}
+details>summary{cursor:pointer;font-weight:600;min-height:32px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.band-0{color:var(--ok)}.band-1{color:#b7860b}.band-2{color:var(--acc)}.band-3{color:var(--warn)}
+.pcard{border-left:5px solid var(--zc);padding-left:12px}
+ul.cor{margin:6px 0 0;padding-left:20px}ul.cor li{margin:3px 0}ul.cor li.hit{font-weight:600}
+.person{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);display:grid;gap:8px}
+.cmp{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
+.cmp svg{width:100%;max-width:220px;aspect-ratio:1;touch-action:none;cursor:grab;display:block}
+.cmp svg:focus-visible{outline:3px solid var(--acc);border-radius:50%}
+.cmp .read{font-size:28px;font-weight:700;line-height:1.1}
+.cmp .dir{font-size:15px;margin:2px 0 6px}
+@media(max-width:480px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp svg{margin:0 auto}}
+.hide{display:none!important}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:900px){.main,.two{grid-template-columns:minmax(0,1fr)}.stickyc{position:static}.grid{max-width:420px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Beejmantra Vastu Companion</h1>
+<p class="sub">Dr Gaurav Shukla's 9-zone method, step by step: set up the home, read every zone through life, house and horoscope, and get the priority score out of 9 that decides where corrections begin.</p>
+<nav class="tabs" aria-label="Steps"><a href="#setup" data-v="setup">1 · Home setup</a><a href="#diagnose" data-v="diagnose">2 · Diagnose</a><a href="#priority" data-v="priority">3 · Priority</a></nav>
+</div></header>
+
+<!-- SETUP -->
+<main id="v-setup" class="band"><div class="wrap two">
+<div class="cards">
+<section class="card"><h3>The home</h3>
+<div class="fields">
+<label class="fld">Name or label<input data-p="home.label" placeholder="e.g. Sharma flat, Pune"></label>
+<label class="fld">Type<select data-p="home.type"><option>Flat</option><option>Independent house</option><option>Shop</option><option>Office</option><option>Factory</option></select></label>
+<label class="fld">Owned or rented<select data-p="home.own"><option>Owned</option><option>Rented</option></select></label>
+<label class="fld">Plan<select data-p="home.plan"><option>Builder or architect plan</option><option>Hand-drawn</option><option>None</option></select></label>
+<label class="fld">Shape<select data-p="home.shape"><option>Regular</option><option>L-shaped</option><option>Tilted</option><option>Irregular</option></select></label>
+<label class="fld">Years lived here<input type="number" min="0" data-p="home.years"></label>
+</div></section>
+
+<section class="card"><h3>Capture North <small>Chapter 4</small></h3>
+<p class="muted">Calibrate the phone (move it in a figure-of-eight), hold it flat and level, away from metal. Take three readings in different spots, at least one outdoors, each time pointing the top of the phone the way the same long wall faces.</p>
+<div id="cmpN"></div>
+<div class="row"><button class="b" data-save="n1">Save as reading 1</button><button class="b" data-save="n2">Save as reading 2</button><button class="b" data-save="n3">Save as reading 3</button><button class="b" data-save="ent">Save as main entrance</button></div>
+<details style="margin-top:8px"><summary>Readings in degrees</summary>
+<div class="fields">
+<label class="fld">Reading 1 · centre (°)<input type="number" min="0" max="359" data-p="home.n1"></label>
+<label class="fld">Reading 2 · main door (°)<input type="number" min="0" max="359" data-p="home.n2"></label>
+<label class="fld">Reading 3 · open area (°)<input type="number" min="0" max="359" data-p="home.n3"></label>
+<label class="fld">Satellite map, same wall (°)<input type="number" min="0" max="359" data-p="home.sat"></label>
+<label class="fld">Main entrance faces (°)<input type="number" min="0" max="359" data-p="home.ent"></label>
+</div></details>
+<p class="muted" style="margin-top:8px">For the satellite cross-check, open a satellite map with North up and measure the angle of the same wall; enter it under "Readings in degrees".</p>
+<div id="northOut" class="status" style="margin-top:10px"></div>
+</section>
+
+<section class="card"><h3>Shape of the home <small>Chapter 5</small></h3>
+<p class="muted">Draw the bounding rectangle square to North and cut it into nine. Mark any zone that is partly missing (cut) or projects outward (extension).</p>
+<div class="scroll"><table class="stack" id="cutTable"><thead><tr><th>Zone</th><th>Cut</th><th>Extension</th></tr></thead><tbody></tbody></table></div>
+<label class="fld" style="margin-top:10px">In the Centre (Brahmasthan)<select data-p="home.centre"><option value="none">Nothing heavy or impure</option><option value="staircase">Staircase or lift</option><option value="pillar">Pillar or beam</option><option value="toilet">Toilet</option><option value="kitchen">Kitchen</option></select></label>
+</section>
+
+<section class="card"><h3>Balance checks <small>Chapters 6–7</small></h3>
+<label class="fld">Walk through the house: which half carries more heavy furniture, storage and solid walls?<select data-p="home.weight"><option value="">Not checked</option><option value="S">South half is heavier (as it should be)</option><option value="even">About even</option><option value="N">North half is heavier</option></select></label>
+<label class="fld" style="margin-top:8px">Which side is more open and bright?<select data-p="home.open"><option value="">Not checked</option><option value="E">East (as it should be)</option><option value="even">Both about the same</option><option value="W">West</option></select></label>
+</section>
+</div>
+
+<div class="cards">
+<section class="card"><h3>Household and charts <small>Chapter 3</small></h3>
+<p class="muted">Add the earning head and the home-maker first, then whoever has the most pressing problem. The chart facts come from any astrology app: Lagna lord, current Mahadasha and Antardasha lords, and any debilitated (Neecha) Graha. Leave them blank if there is no chart.</p>
+<div id="people" class="cards" style="margin-top:8px"></div>
+<div class="row"><button class="b" id="addP">Add person</button></div>
+</section>
+
+<section class="card"><h3>Consent and limits <small>Intake form §11</small></h3>
+<div class="checks" id="consent"></div>
+</section>
+
+<section class="card"><h3>Save and move</h3>
+<p class="muted">Everything autosaves in this browser only. Copy a backup to keep it, or to move it to another device.</p>
+<div class="row"><button class="b p" id="demo">Load sample home</button><button class="b" id="exp">Copy backup</button><button class="b" id="impT">Restore from backup</button><button class="b" id="rst">Start a new home</button></div>
+<div id="impBox" class="hide" style="margin-top:8px"><textarea id="impTxt" placeholder="Paste a backup here"></textarea><div class="row"><button class="b p" id="imp">Restore</button></div></div>
+<p class="status" id="ioStat"></p>
+</section>
+<div class="row"><a class="b p" href="#diagnose" style="text-decoration:none">Next: diagnose the zones →</a></div>
+</div>
+</div></main>
+
+<!-- DIAGNOSE -->
+<main id="v-diagnose" class="band hide"><div class="wrap main">
+<section class="stickyc" aria-label="Choose a zone">
+<div class="compass"><span>NW</span><b>N ↑</b><span>NE</span></div>
+<div class="grid" id="dGrid"></div>
+<div class="compass" style="margin-top:6px"><span>SW</span><span>S</span><span>SE</span></div>
+<p class="hint">Each tile shows the zone's running total out of 9. Read all nine zones; the Priority step ranks them.</p>
+<section class="card" style="margin-top:14px;max-width:500px"><h3>Baseline logs <small>Chapter 10</small></h3>
+<p class="muted">Plain numbers anyone can check. They are the honest evidence at the 21- and 40-day reviews.</p>
+<div class="fields">
+<label class="fld">Sleep, average hours (7 nights)<input type="number" step="0.5" min="0" data-p="logs.sleep"></label>
+<label class="fld">Rested feeling (1–5)<input type="number" min="1" max="5" data-p="logs.rested"></label>
+<label class="fld">Money in per week<input type="number" min="0" data-p="logs.cin"></label>
+<label class="fld">Money out per week<input type="number" min="0" data-p="logs.cout"></label>
+<label class="fld">Windows that open daily<input type="number" min="0" data-p="logs.win"></label>
+<label class="fld">Items unused over a year<input type="number" min="0" data-p="logs.unused"></label>
+</div>
+<label class="fld" style="margin-top:8px">Mood words, one per evening<input data-p="logs.mood" placeholder="e.g. tired, calm, worried…"></label>
+</section>
+</section>
+<section id="zp" class="cards" aria-live="polite"></section>
+</div></main>
+
+<!-- PRIORITY -->
+<main id="v-priority" class="band hide"><div class="wrap">
+<div class="main">
+<section class="stickyc">
+<div class="compass"><span>NW</span><b>N ↑</b><span>NE</span></div>
+<div class="grid" id="pGrid"></div>
+<div class="compass" style="margin-top:6px"><span>SW</span><span>S</span><span>SE</span></div>
+<p class="hint">Heat map of the priority score: green healthy (0–2), yellow watch (3–4), saffron priority (5–6), red urgent (7–9).</p>
+</section>
+<section class="cards">
+<div><h2 id="pTitle">Where to begin</h2><p class="muted">Correct no more than three zones at a time, highest score first. Ties go in the book's order: North-East, Centre, South-West, East, then the rest. A zone that is high on only one of the three readings is watched, not corrected.</p></div>
+<div id="pTop" class="cards"></div>
+<div class="card"><h3>Patterns across zones <small>Chapters 2, 6–9</small></h3><ul class="cor" id="pPat"></ul></div>
+</section>
+</div>
+<section class="card" style="margin-top:20px"><h3>All nine zones</h3>
+<div class="scroll"><table class="stack" id="pTable"><thead><tr><th>Zone</th><th>Life</th><th>House</th><th>Horoscope</th><th>Total</th><th>Band</th><th>Readings high</th><th>Chakra</th><th>Bovis</th></tr></thead><tbody></tbody></table></div>
+<div class="row"><button class="b p" id="cpSum">Copy summary for WhatsApp</button><button class="b" id="cpJson">Copy readings (JSON)</button></div>
+<p class="status" id="pStat"></p>
+</section>
+</div></main>
+
+<footer class="band"><div class="wrap">Based on Dr Gaurav Shukla's Beejmantra Vastu (9 Navagraha · 9 Directions · 9 Chakras). Prototype, first pass: Setup and Diagnose. Camera and instrument readings are aids to the practitioner's attention, not measurements. A Vastu reading is not a medical, legal, financial, structural or safety assessment; take any such concern to a qualified professional.</div></footer>
+
+<script>
+{
+const Z={
+N:{n:'North',g:'Ketu',c:'Aagya',e:'Dik (Direction)',col:'Grey',hex:'#8a8d91',tc:'#fff',deg:0,gov:'Purpose, direction, clarity, intuition and decisions.',q:'Am I unclear about direction, unable to decide, or repeatedly changing course? Is my spiritual practice unsettled?',cp:'between the eyebrows',zc:['grey','silver'],en:[],ee:['heavy_storage'],good:['clock'],m:'ॐ स्रां स्रीं स्रौं सः केतवे नमः',day:'Tuesday',
+cor:[['Empty one shelf, corner or floor patch here and keep it empty for 21 days.','clutter'],['Write your most important goal for the year on a card at eye level.','always'],['Add grey or smoky-white.','colour'],['Remove broken or stopped clocks.','clutter'],['Move heavy storage to the South or South-West.','enemy'],['Toilet here: spotless and closed, sea-salt bowl inside, Ketu Yantra on the outer wall.','toilet']]},
+NE:{n:'North-East',g:'Venus',c:'Swadhishthan',e:'Jal (Water)',col:'Off-white',hex:'#ece6d6',tc:'#2a261d',deg:45,gov:'Flow, beauty, creativity, romance, fertility. The most sensitive zone.',q:'Has life lost its sweetness? Are romance, creativity or fertility blocked? Does money come but not flow?',cp:'just below the navel',zc:['off-white','white'],en:['red','black'],ee:['stove','microwave_oven','heavy_storage','staircase','shoes'],good:['water_vessel','plants','puja_yantra'],m:'ॐ द्रां द्रीं द्रौं सः शुक्राय नमः',day:'Friday',
+cor:[['Clean the North-East first and keep it the cleanest part of the home.','clutter'],['Remove heavy objects; keep the floor under any staircase or almirah spotless.','enemy'],['A clean copper or earthen vessel of water here, refreshed daily.','always'],['Kitchen here: stove away from the corner, a cream element between, water vessel in the corner.','enemy'],['Toilet here (the most important single correction): spotless, closed, dry, sea salt weekly, Venus Yantra on the outer wall.','toilet'],['Take red and dark colours out; bring in off-white or cream.','colour']]},
+E:{n:'East',g:'Sun',c:'Sahasrara (open)',e:'Aatma (Soul)',col:'Golden',hex:'#d4a017',tc:'#2a1f00',deg:90,gov:'Confidence, recognition, father and authority, vitality.',q:'Do I feel unseen, unrecognised or low in confidence? Is there friction with my father, boss or government offices?',cp:'at the crown, attention moving upward',zc:['yellow','orange'],en:['black'],ee:['heavy_storage'],good:['plants','puja_yantra'],m:'ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः',day:'Sunday morning',
+cor:[['Clear storage, open the windows and wash the glass.','clutter'],['Golden or warm light: a morning lamp, a golden frame, a saffron cloth.','colour'],['Let morning light in; nothing tall blocking the windows.','dark'],['Toilet here: clean and closed, copper Sun Yantra on the outer wall, sea salt weekly.','toilet'],['Offer water to the Sun at sunrise from a copper vessel.','always']]},
+SE:{n:'South-East',g:'Mars',c:'Anahat',e:'Agni (Fire)',col:'Red',hex:'#c62828',tc:'#fff',deg:135,gov:'Energy, courage, cash flow, property, siblings.',q:'Is my energy low, or my temper high? Is cash flow tight despite earnings? Are there property or sibling disputes?',cp:'at the centre of the chest',zc:['red'],en:['blue','black'],ee:['sink','water_vessel','aquarium'],good:['stove','microwave_oven','lamp_diya','electrical'],m:'ॐ क्रां क्रीं क्रौं सः भौमाय नमः',day:'Tuesday',
+cor:[['A lamp here every evening for at least 15 minutes.','always'],['Replace every dead bulb and faulty electrical item within a week.','clutter'],['Water here: move it, or place a red or copper band or Mars Yantra between the water and the zone.','enemy'],['Toilet here: spotless, red or orange mat outside, sea salt, Mars Yantra on the outer wall.','toilet'],['Take blue and black out; add red or copper in moderation.','colour']]},
+S:{n:'South',g:'Rahu',c:'Lambikagra',e:'Kaal (Time)',col:'Cola-brown',hex:'#5a2e1b',tc:'#fff',deg:180,gov:'Time, discipline, finishing, ancestors, freedom from obsession.',q:'Am I always late or behind? Do I start and abandon things? Are there obsessive habits or sudden unpleasant events?',cp:'at the root of the palate, tongue resting upward',zc:['brown'],en:[],ee:['aquarium'],good:['heavy_storage','clock'],m:'ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः',day:'Saturday evening',
+cor:[['Remove everything broken, expired or unused for over a year, within one week.','clutter'],['Label and date what remains.','clutter'],['One calendar or planner here, used daily.','always'],['Cola-brown or dark wood accents.','colour'],['Keep water and tanks out of the South.','enemy']]},
+SW:{n:'South-West',g:'Mercury',c:'Muladhar',e:'Akash (Sky)',col:'Green',hex:'#3f8f4a',tc:'#fff',deg:225,gov:'Stability, savings, documents, skills and learning.',q:'Are savings slipping away? Are documents, property or family stability in question? Is my mind scattered?',cp:'at the base of the spine',zc:['green'],en:[],ee:['aquarium'],good:['heavy_storage','bed'],m:'ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः',day:'Wednesday',
+cor:[['File every document of value here, labelled, within a week.','clutter'],['Clear the lofts above: keep this zone open overhead.','clutter'],['Heaviest furniture here.','always'],['Cut corner: mark it in green, Mercury Yantra on the inner wall nearest the cut, double japa 40 days.','cut'],['Green accents: sage, olive, a low healthy plant.','colour']]},
+W:{n:'West',g:'Moon',c:'Sahasrara (closed)',e:'Mann (Mind)',col:'Silver',hex:'#c0c4c8',tc:'#1d1b16',deg:270,gov:'Mind, mood, sleep, mother, emotional security.',q:'Is my sleep disturbed? Am I anxious, moody or overthinking? Is my relationship with my mother strained?',cp:'at the crown, attention resting inward',zc:['silver','white'],en:['red','orange'],ee:['stove','microwave_oven','tv_screen'],good:['bed'],m:'ॐ श्रां श्रीं श्रौं सः चन्द्रमसे नमः',day:'Monday evening',
+cor:[['Repaint red or orange walls in off-white, ivory or silver-grey.','colour'],['TV out of the bedroom, or covered with a white cloth at night.','enemy'],['Clear under the bed.','clutter'],['Soft, low, warm lamps in the evening.','dark']]},
+NW:{n:'North-West',g:'Saturn',c:'Vishuddhi',e:'Vayu (Air)',col:'Blue',hex:'#1e5aa8',tc:'#fff',deg:315,gov:'Support, movement, communication, discipline.',q:'Am I unsupported by staff, family or institutions? Are communication or travel plans failing? Do I carry everything alone?',cp:'at the throat',zc:['blue'],en:[],ee:['heavy_storage','stove'],good:['router_phone','electrical'],m:'ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः',day:'Saturday',
+cor:[['Open the North-West window at least an hour a day.','always'],['Move long-term storage to the South or South-West.','enemy'],['One blue element.','colour'],['Metal wind chime near the window.','always'],['Clear broken phones and dead speakers.','clutter']]},
+C:{n:'Centre',g:'Jupiter',c:'Manipur',e:'Prithvi (Earth)',col:'Yellow',hex:'#f2c230',tc:'#2a1f00',deg:null,gov:'Overall wellbeing, guidance, children, growth, faith.',q:'Is there general misfortune touching everyone? Are children or faith troubled? Has growth stalled?',cp:'at the navel',zc:['yellow'],en:['black'],ee:['stove','microwave_oven','sink','staircase','pillar','heavy_storage'],good:[],m:'ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः',day:'Thursday',
+cor:[['Clear the central square completely.','clutter'],['Light the Centre in the evening.','dark'],['Light-yellow rug or yellow rangoli on Thursdays.','colour'],['Staircase, pillar or toilet here: nothing on it; Guru Yantra on the nearest wall facing the Centre.','enemy'],['Toilet here: spotless and closed; Guru Yantra on the nearest wall.','toilet']]}
+};
+const GRID=['NW','N','NE','W','C','E','SW','S','SE'];
+const TIE=['NE','C','SW','E','N','S','W','NW','SE'];
+const TAG=['N','S','E','W','NE','NW','SE','SW','C'];
+const GRAHA={Sun:'E',Moon:'W',Ketu:'N',Rahu:'S',Mars:'SE',Venus:'NE',Saturn:'NW',Mercury:'SW',Jupiter:'C'};
+const GR=Object.keys(GRAHA);
+const DOUBLE=['NE','C','E'];
+const OPP={N:'S',S:'N',E:'W',W:'E',NE:'SW',SW:'NE',SE:'NW',NW:'SE'};
+const NEI={NE:['N','E'],SE:['S','E'],SW:['S','W'],NW:['N','W']};
+const OBJ={toilet:'toilet',dustbin:'dustbin',sink:'sink',water_vessel:'water vessel or purifier',aquarium:'aquarium or fountain',stove:'stove',microwave_oven:'oven or microwave',lamp_diya:'lamp or diya',electrical:'electrical equipment',tv_screen:'TV or screen',router_phone:'router or phone',bed:'bed',heavy_storage:'heavy storage or almirah',staircase:'staircase',pillar:'pillar',shoes:'shoes',plants:'plants',mirror:'mirror',clock:'clock',puja_yantra:'puja items, idol or Yantra'};
+const BK={black:'#222',white:'#f7f7f7',silver:'#c8ccd0',grey:'#8b8f94','off-white':'#ece4cf',red:'#c62828',brown:'#6d3b22',orange:'#e67e22',yellow:'#f2c230',green:'#3f8f4a',blue:'#1e5aa8',purple:'#7b4bb7',pink:'#e05a9b'};
+const CK=[['enemy','Enemy element present','Something this zone resists, e.g. fire in NE, water in SE, heavy storage in N'],['toilet','Toilet, septic tank or dustbin','Counts double in North-East, Centre and East'],['cut','Cut of more than one-third of the zone','Taken from Home setup; change it here if needed'],['clutter','Clutter, broken or dead objects','Includes stopped clocks and dead bulbs'],['colour','Enemy colour dominant',''],['dark','No natural daylight during the day','']];
+const CONSENT=[['med','Vastu and mantra practice go alongside, never instead of, medical, legal, financial or psychological care.'],['inst','The Lecher antenna and Bovis scale are practitioner\'s aids, not measurements.'],['priv','This information is used only for this consultation and kept private.'],['safe','Safety issues (gas, wiring, cracks, damp) checked and referred to a professional where found.']];
+const BANDS=[['Healthy','Maintain with the weekly rhythm'],['Watch','Basic cleaning and colour; re-score in 21 days'],['Priority','Full basic correction for this zone'],['Urgent','Full correction, Yantra and daily mantra for 40 days; consider a consultation']];
+const BANDCOL=['#3f8f4a','#e3b505','#d9730d','#c0392b'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='bmv-companion-v2';
+const blank=()=>({home:{type:'Flat',own:'Owned',plan:'Builder or architect plan',shape:'Regular',centre:'none',weight:'',open:''},cut:{},ext:{},people:[{id:'p1',name:'',role:'Earning head',concern:'',lagna:'',maha:'',antar:'',debil:[],sade:false}],life:{},house:{},chakra:{},inst:{},logs:{},consent:{}});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+const fix=()=>{const b=blank();for(const k in b)if(S[k]==null)S[k]=b[k];if(!Array.isArray(S.people))S.people=[]};fix();
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(a[k]==null||typeof a[k]!=='object')a[k]={};a=a[k]});a[ks[ks.length-1]]=v};
+const num=v=>{const n=parseFloat(v);return isNaN(n)?null:n};
+const zh=z=>S.house[z]||(S.house[z]={checks:{},touched:{},sugg:{}});
+
+/* ---------- scoring ---------- */
+function lifeScore(z){const l=S.life[z]||{};let best=null,who='';for(const [pid,v] of Object.entries(l)){if(v!=null&&(best==null||v>best)){best=v;who=pid}}return{v:best,who}}
+function autoChecks(z){const a={};if(S.cut[z]==='large')a.cut=true;if(z==='C'){const c=S.home.centre;if(c==='staircase'||c==='pillar'||c==='kitchen')a.enemy=true;if(c==='toilet')a.toilet=true}return a}
+function effChecks(z){const h=zh(z),a=autoChecks(z),out={};CK.forEach(([k])=>{out[k]=h.touched[k]?!!h.checks[k]:!!(h.sugg[k]||a[k])});return out}
+function houseScore(z){const c=effChecks(z);const p=(c.enemy?1:0)+(c.toilet?(DOUBLE.includes(z)?2:1):0)+(c.cut?1:0)+(c.clutter?1:0)+(c.colour?1:0)+(c.dark?1:0);return Math.min(3,p)}
+function houseTouched(z){const h=S.house[z];return !!(h&&(Object.keys(h.touched).length||h.scan))||Object.keys(autoChecks(z)).length>0}
+function horo(z){let best=0,who='',why=[];const g=Object.keys(GRAHA).find(k=>GRAHA[k]===z);
+  S.people.forEach(p=>{let pts=0,w=[];if(p.maha===g){pts+=2;w.push('Mahadasha +2')}if(p.antar===g){pts+=1;w.push('Antardasha +1')}if((p.debil||[]).includes(g)){pts+=1;w.push('debilitated +1')}if(p.lagna===g){pts+=1;w.push('Lagna lord +1')}
+    pts=Math.min(3,pts);if(pts>best){best=pts;who=p.name||'Person';why=w}});return{v:best,who,why,g}}
+function total(z){const l=lifeScore(z).v||0,h=houseScore(z),r=horo(z).v;return{l,h,r,t:l+h+r,high:[l>=2,h>=2,r>=2].filter(Boolean).length}}
+const band=t=>t<=2?0:t<=4?1:t<=6?2:3;
+function bovis(z){const i=S.inst[z]||{};const b1=num(i.b1),b2=num(i.b2),b3=num(i.b3);if(b1==null||b2==null)return null;
+  if(Math.abs(b1-b2)>1000){if(b3==null)return{need3:true};const s=[b1,b2,b3].sort((a,b)=>a-b);return{v:s[1]}}return{v:Math.round((b1+b2)/2)}}
+function bovisRead(z,t){const b=bovis(z);if(!b)return'';if(b.need3)return'Readings differ by over 1,000: take a third';const hi=t>=5,lo=b.v<6500;
+  return hi&&lo?'Agrees: confirmed priority':hi?'Space may be fine: lean on mantra and behaviour':lo?'Look for something missed: damp, a hidden leak, stored items of grief':'Healthy'}
+
+/* ---------- views ---------- */
+const VIEWS=['setup','diagnose','priority'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'setup';
+  VIEWS.forEach(x=>{$('v-'+x).classList.toggle('hide',x!==v)});
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+  if(v==='diagnose'){renderDGrid();renderZone()}if(v==='priority')renderPriority();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- setup ---------- */
+function bindFields(){document.querySelectorAll('[data-p]').forEach(el=>{const v=getP(S,el.dataset.p);if(v!=null)el.value=v})}
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.p)return;setP(S,el.dataset.p,el.type==='number'?num(el.value):el.value);save();if(el.dataset.p.startsWith('home.'))northOut()});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.p&&el.tagName==='SELECT'){setP(S,el.dataset.p,el.value);save();northOut()}});
+const cmean=a=>{let x=0,y=0;a.forEach(d=>{x+=Math.cos(d*Math.PI/180);y+=Math.sin(d*Math.PI/180)});return((Math.atan2(y,x)*180/Math.PI)+360)%360};
+const adiff=(a,b)=>Math.abs(((a-b+540)%360)-180);
+const sector=d=>['N','NE','E','SE','S','SW','W','NW'][Math.round(((d%360)+360)%360/45)%8];
+function northOut(){const h=S.home,rs=[h.n1,h.n2,h.n3].map(num).filter(v=>v!=null);const out=[];
+  if(rs.length>=2){const m=cmean(rs);const spread=Math.max(...rs.flatMap(a=>rs.map(b=>adiff(a,b))));
+    if(spread<=5)out.push(`<span class="tag g">Agree</span> ${rs.length} readings within ${Math.round(spread)}°. Average ${Math.round(m)}°.`);
+    else{let odd=rs.map(r=>({r,d:rs.filter(x=>x!==r).reduce((a,x)=>a+adiff(r,x),0)})).sort((a,b)=>b.d-a.d)[0];
+      out.push(`<span class="tag r">Spread ${Math.round(spread)}°</span> Readings disagree by more than 5°. ${odd.r}° is the most likely to be disturbed by metal: discard it and take another reading, ideally outdoors.`)}
+    const s=num(h.sat);if(s!=null){const d=adiff(m,s);out.push(d<=5?`<span class="tag g">Confirmed</span> Satellite map agrees within ${Math.round(d)}°. You have absolute North.`:`<span class="tag r">Off by ${Math.round(d)}°</span> Trust the satellite map for the building's angle; use the compass only as confirmation.`)}
+    const wall=s!=null?s:m;const off=Math.min(...[0,90,180,270].map(c=>adiff(wall,c)));
+    out.push(off<=5?`The building is aligned (within ${Math.round(off)}° of a cardinal direction).`:`The building is tilted ${Math.round(off)}°. Rotate the plan so North points up before drawing the 3×3 grid.${off>=22.5?' At this tilt its faces lean toward the corner directions: read the zones especially carefully.':''}`)}
+  else out.push('Enter at least two compass readings.');
+  const e=num(h.ent);if(e!=null){const z=sector(e);out.push(`Main entrance faces ${Math.round(e)}°: the ${Z[z].n} zone (${Z[z].g}).${['S','SW'].includes(z)?' A South or South-West entrance needs correction (Chapter 7).':''}`)}
+  $('northOut').innerHTML=out.map(x=>`<p>${x}</p>`).join('')}
+function renderCuts(){$('cutTable').tBodies[0].innerHTML=GRID.filter(z=>z!=='C').map(z=>`<tr><td><b>${Z[z].n}</b> <span class="muted">${Z[z].g}</span></td><td><select data-p="cut.${z}" aria-label="Cut in ${Z[z].n}"><option value="">None</option><option value="small">Less than one-third</option><option value="large">More than one-third (weak zone)</option></select></td><td><select data-p="ext.${z}" aria-label="Extension in ${Z[z].n}"><option value="">None</option><option value="small">Small (strengthens the zone)</option><option value="large">Large (grid it as its own block)</option></select></td></tr>`).join('')}
+const gOpt=(sel)=>'<option value="">—</option>'+GR.map(g=>`<option${g===sel?' selected':''}>${g}</option>`).join('');
+function renderPeople(){$('people').innerHTML=S.people.map((p,i)=>{
+  const pz=[...new Set([p.maha,p.antar,p.lagna,...(p.debil||[])].filter(Boolean).map(g=>GRAHA[g]))];
+  return `<div class="person"><div class="fields">
+  <label class="fld">Name<input data-pp="${i}.name" value="${esc(p.name)}"></label>
+  <label class="fld">Role<select data-pp="${i}.role">${['Earning head','Home-maker','Child','Elder','Other'].map(r=>`<option${r===p.role?' selected':''}>${r}</option>`).join('')}</select></label>
+  <label class="fld">Lagna lord<select data-pp="${i}.lagna">${gOpt(p.lagna)}</select></label>
+  <label class="fld">Mahadasha lord<select data-pp="${i}.maha">${gOpt(p.maha)}</select></label>
+  <label class="fld">Antardasha lord<select data-pp="${i}.antar">${gOpt(p.antar)}</select></label>
+  </div>
+  <label class="fld">Main concern<input data-pp="${i}.concern" value="${esc(p.concern)}" placeholder="e.g. poor sleep, money stuck"></label>
+  <div><span class="muted">Debilitated or heavily afflicted:</span><div class="chips">${GR.map(g=>`<button class="chip" data-db="${i}:${g}" aria-pressed="${(p.debil||[]).includes(g)}">${g}</button>`).join('')}</div></div>
+  <label class="ck" style="padding:6px 10px"><input type="checkbox" data-pp="${i}.sade" ${p.sade?'checked':''}><span>Sade Sati running<small>Re-read the West (Moon) and North-West (Saturn) when it begins or ends</small></span></label>
+  <div class="row" style="justify-content:space-between"><span class="muted">${pz.length?'Priority zones from this chart: '+pz.map(z=>Z[z].n).join(', '):'No chart facts yet'}</span>${S.people.length>1?`<button class="b" data-rm="${i}">Remove</button>`:''}</div></div>`}).join('')}
+$('people').addEventListener('input',e=>{const p=e.target.dataset.pp;if(!p||e.target.tagName!=='INPUT'||e.target.type==='checkbox')return;const [i,f]=p.split('.');S.people[+i][f]=e.target.value;save()});
+$('people').addEventListener('change',e=>{const p=e.target.dataset.pp;if(!p)return;const [i,f]=p.split('.');S.people[+i][f]=e.target.type==='checkbox'?e.target.checked:e.target.value;save();if(e.target.tagName==='SELECT'||e.target.type==='checkbox')renderPeople()});
+$('people').addEventListener('click',e=>{const d=e.target.closest('[data-db]');if(d){const [i,g]=d.dataset.db.split(':');const a=S.people[+i].debil||(S.people[+i].debil=[]);const k=a.indexOf(g);k<0?a.push(g):a.splice(k,1);save();renderPeople();return}
+  const r=e.target.closest('[data-rm]');if(r){const p=S.people[+r.dataset.rm];S.people.splice(+r.dataset.rm,1);for(const z in S.life)delete S.life[z][p.id];save();renderPeople()}});
+$('addP').addEventListener('click',()=>{S.people.push({id:'p'+Date.now(),name:'',role:'Home-maker',concern:'',lagna:'',maha:'',antar:'',debil:[],sade:false});save();renderPeople()});
+function renderConsent(){$('consent').innerHTML=CONSENT.map(([k,t])=>`<label class="ck"><input type="checkbox" data-cs="${k}" ${S.consent[k]?'checked':''}><span>${t}</span></label>`).join('')}
+$('consent').addEventListener('change',e=>{const k=e.target.dataset.cs;if(k){S.consent[k]=e.target.checked;save()}});
+$('exp').addEventListener('click',()=>{try{navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('ioStat').textContent='Backup copied. Paste it into a note or message to keep it.',()=>$('ioStat').textContent='Copy was blocked by the browser.')}catch(e){$('ioStat').textContent='Copy is not available here.'}});
+$('impT').addEventListener('click',()=>$('impBox').classList.toggle('hide'));
+$('imp').addEventListener('click',()=>{try{const o=JSON.parse($('impTxt').value);if(!o||typeof o!=='object'||!o.home)throw 0;S=o;fix();save();initAll();$('ioStat').textContent='Backup restored.';$('impBox').classList.add('hide')}catch(e){$('ioStat').textContent='That does not look like a backup from this app.'}});
+function demo(){const d=blank();
+  Object.assign(d.home,{label:'Sample: Ravi\'s home (Chapter 10)',type:'Independent house',shape:'L-shaped',years:6,n1:4,n2:6,n3:31,sat:5,ent:92,weight:'S',open:'E'});
+  d.cut={SW:'large'};
+  d.people=[{id:'p1',name:'Ravi',role:'Earning head',concern:'Cash tight, irritable, savings slip, poor sleep',lagna:'Mercury',maha:'Mars',antar:'Mercury',debil:[],sade:false},{id:'p2',name:'Sunita',role:'Home-maker',concern:'Poor sleep',lagna:'',maha:'',antar:'',debil:[],sade:false}];
+  d.life={SE:{p1:3,p2:1},SW:{p1:2,p2:1},W:{p1:2,p2:2},NE:{p1:1},C:{p1:0},E:{p1:0},N:{p1:1},S:{p1:1},NW:{p1:0}};
+  const H=(c)=>({checks:c,touched:Object.fromEntries(Object.keys(c).map(k=>[k,true])),sugg:{}});
+  d.house={SE:H({enemy:true,clutter:true}),SW:H({enemy:true,cut:true,clutter:true}),W:H({colour:true}),N:H({clutter:true})};
+  d.chakra={SE:'tight',SW:'numb',W:'neutral'};d.inst={SE:{b1:5200,b2:5600},SW:{b1:4800,b2:6100,b3:5300}};
+  d.logs={sleep:5.5,rested:2,cin:42000,cout:47000,win:3,unused:28,mood:'tired, irritable, worried'};
+  d.consent={med:true,inst:true,priv:true,safe:true};return d}
+let demoArm=false;$('demo').addEventListener('click',()=>{const has=S.people.some(p=>p.name)||Object.keys(S.life).length||S.home.label;
+  if(has&&!demoArm){demoArm=true;$('demo').textContent='Tap again to replace your data';setTimeout(()=>{demoArm=false;$('demo').textContent='Load sample home'},4000);return}
+  demoArm=false;S=demo();save();initAll();$('demo').textContent='Load sample home';$('ioStat').textContent='Sample loaded. Open Diagnose and Priority to see it; compare with Ravi\'s example in Chapter 10.'});
+let rstArm=false;$('rst').addEventListener('click',()=>{if(!rstArm){rstArm=true;$('rst').textContent='Tap again to clear everything';setTimeout(()=>{rstArm=false;$('rst').textContent='Start a new home'},4000);return}
+  rstArm=false;S=blank();save();initAll();$('rst').textContent='Start a new home';$('ioStat').textContent='Cleared. Copy a backup first next time if you want to keep the old home.'});
+
+/* ---------- compass ---------- */
+let HEAD=null,LIVE=false,sx=null,sy=null,faceOpen=false;const CMPS=new Set();
+const LBL=['N','NE','E','SE','S','SW','W','NW'];
+const pol=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[110+r*Math.cos(a),110+r*Math.sin(a)]};
+function arc(r1,r2,a,b){const [x1,y1]=pol(r2,a),[x2,y2]=pol(r2,b),[x3,y3]=pol(r1,b),[x4,y4]=pol(r1,a);return `M${x1} ${y1}A${r2} ${r2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 0 0 ${x4} ${y4}Z`}
+function compass(el,o){o=o||{};
+  let ticks='';for(let d=0;d<360;d+=15){const [x1,y1]=pol(96,d),[x2,y2]=pol(d%45?90:86,d);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${d%45?1:2}" opacity=".6"/>`}
+  const labels=LBL.map((l,i)=>{const [x,y]=pol(l.length>1?70:72,i*45);return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${l.length>1?11:15}" font-weight="700" fill="${l==='N'?'#d9730d':'currentColor'}">${l}</text>`}).join('');
+  const tgt=o.target==null?'':`<path d="${arc(80,100,o.target-22.5,o.target+22.5)}" fill="${o.color||'#d9730d'}" opacity=".55"/>`;
+  el.innerHTML=`<div class="cmp"><svg viewBox="0 0 220 220" tabindex="0" role="slider" aria-label="Compass: drag the needle to the direction your phone shows" aria-valuemin="0" aria-valuemax="359">
+  <circle cx="110" cy="110" r="104" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>${tgt}${ticks}${labels}
+  <g class="ndl"><polygon points="110,22 119,110 110,100 101,110" fill="#d9730d"/><polygon points="110,198 119,110 110,120 101,110" fill="currentColor" opacity=".35"/></g><circle cx="110" cy="110" r="7" fill="var(--ink)"/></svg>
+  <div><div class="read" data-r>—</div><div class="dir" data-d></div><div class="status" data-g></div>
+  <div class="row"><button class="b" data-live>${LIVE?'Live compass on':'Use live compass'}</button></div><p class="muted" data-m>${LIVE?'The needle follows your phone.':'Drag the needle to the direction your phone shows, or use the live compass.'}</p></div></div>`;
+  const svg=el.querySelector('svg'),inst={el,o,upd(){const h=HEAD;el.querySelector('.ndl').setAttribute('transform',`rotate(${h==null?0:h} 110 110)`);el.querySelector('.ndl').style.opacity=h==null?.3:1;
+    el.querySelector('[data-r]').textContent=h==null?'—':Math.round(h)+'°';el.querySelector('[data-d]').textContent=h==null?'No direction yet':'Pointing '+Z[sector(h)].n;svg.setAttribute('aria-valuenow',h==null?0:Math.round(h));
+    if(o.guide)el.querySelector('[data-g]').innerHTML=o.guide(h);const lb=el.querySelector('[data-live]');lb.textContent=LIVE?'Live compass on':'Use live compass';lb.disabled=LIVE}};
+  const fromPtr=e=>{if(LIVE)return;const r=svg.getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;setHead((Math.atan2(x,-y)*180/Math.PI+360)%360)};
+  let drag=false;svg.addEventListener('pointerdown',e=>{drag=true;svg.setPointerCapture(e.pointerId);fromPtr(e)});svg.addEventListener('pointermove',e=>{if(drag)fromPtr(e)});svg.addEventListener('pointerup',()=>drag=false);
+  svg.addEventListener('keydown',e=>{if(LIVE)return;const st=e.shiftKey?5:1;if(e.key==='ArrowRight'||e.key==='ArrowUp'){setHead(((HEAD||0)+st)%360);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setHead(((HEAD||0)-st+360)%360);e.preventDefault()}});
+  el.querySelector('[data-live]').onclick=()=>startLive(el.querySelector('[data-m]'));
+  CMPS.add(inst);inst.upd();return inst}
+function setHead(h){HEAD=h;CMPS.forEach(c=>{if(!c.el.isConnected)CMPS.delete(c);else c.upd()})}
+async function startLive(msg){
+  const fail=t=>{msg.textContent=t};
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return fail('The compass was not allowed. Inside Claude, sensors are switched off: open the app from its website link in your phone\'s browser. Meanwhile, drag the needle to match your phone\'s compass app.')}}
+  catch(e){return fail('The live compass is blocked here. Inside Claude, sensors are switched off: open the app from its website link in your phone\'s browser. Meanwhile, drag the needle to match your phone\'s compass app.')}
+  if(typeof DeviceOrientationEvent==='undefined')return fail('This device has no compass sensor. Drag the needle instead.');
+  let got=false;const h=e=>{let hd=null;if(e.webkitCompassHeading!=null)hd=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)hd=(360-e.alpha)%360;if(hd==null)return;
+    const so=(screen.orientation&&screen.orientation.angle)||0;hd=(hd+so)%360;const a=hd*Math.PI/180;
+    if(sx==null){sx=Math.cos(a);sy=Math.sin(a)}else{sx=sx*.8+Math.cos(a)*.2;sy=sy*.8+Math.sin(a)*.2}
+    if(!got){got=true;LIVE=true}setHead((Math.atan2(sy,sx)*180/Math.PI+360)%360)};
+  addEventListener('deviceorientationabsolute',h);addEventListener('deviceorientation',h);
+  msg.textContent='Starting the compass…';
+  setTimeout(()=>{if(!got){removeEventListener('deviceorientationabsolute',h);removeEventListener('deviceorientation',h);fail('No compass signal. Inside Claude, sensors are switched off, and laptops usually have no compass: open the app on your phone from its website link. Meanwhile, drag the needle.')}else msg.textContent='The needle follows your phone. Hold it flat and level.'},2500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;
+  if(HEAD==null){$('northOut').innerHTML='<p>Set the compass first: drag the needle or use the live compass.</p>';return}
+  const k=b.dataset.save,v=Math.round(HEAD);S.home[k]=v;const inp=document.querySelector(`[data-p="home.${k}"]`);if(inp)inp.value=v;save();northOut()});
+
+/* ---------- diagnose ---------- */
+let zone='NE',photos=[],an=null;let sample=null;
+function tileHTML(z,label,bg,tc,pressed){return `<button class="tile" data-k="${z}" aria-pressed="${pressed}" style="--tb:${bg};--tc:${tc}"><b>${Z[z].n}</b><span>${Z[z].g} · ${Z[z].e.split(' ')[0]}</span>${label}</button>`}
+function renderDGrid(){$('dGrid').innerHTML=GRID.map(z=>{const t=total(z);const started=lifeScore(z).v!=null||houseTouched(z)||t.r>0;
+  return tileHTML(z,started?`<span class="pill">${t.t}/9</span>`:'<span></span>',Z[z].hex,Z[z].tc,z===zone)}).join('')}
+$('dGrid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;zone=t.dataset.k;photos=[];an=null;renderDGrid();renderZone();if(innerWidth<900)$('zp').scrollIntoView({behavior:'smooth'})});
+function renderZone(){const z=Z[zone],h=zh(zone),t=total(zone),hr=horo(zone),c=effChecks(zone);
+  const ppl=S.people.length?S.people:[{id:'h',name:'Household'}];const L=S.life[zone]||{};
+  const scan=h.scan;const inst=S.inst[zone]||{};const bv=bovis(zone);
+  $('zp').innerHTML=`
+  <div class="zhead"><div class="sw" style="background:${z.hex}"></div><div><h2>${z.n}</h2><div class="chips">${[z.g,z.c,z.e,z.col].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div></div>
+  <p class="muted" style="margin:0">${z.gov}</p>
+  <div class="sum"><div><b>${t.l}</b><span>Life</span></div><div><b>${t.h}</b><span>House</span></div><div><b>${t.r}</b><span>Horoscope</span></div><div style="border-color:${BANDCOL[band(t.t)]}"><b class="band-${band(t.t)}">${t.t}</b><span>${BANDS[band(t.t)][0]} · of 9</span></div></div>
+
+  <section class="card"><h3>1 · Life reading <small>0–3 each, last three months</small></h3>
+  <p class="q">${z.q}</p><p class="muted">0 not at all · 1 a little · 2 clearly · 3 strongly and persistently. Score each person separately; the zone takes the highest.</p>
+  ${ppl.map(p=>`<div class="per"><span>${esc(p.name||'Person')}</span><div class="seg" role="group" aria-label="Life score for ${esc(p.name||'person')}">${[0,1,2,3].map(v=>`<button data-life="${p.id}:${v}" aria-pressed="${L[p.id]===v}">${v}</button>`).join('')}</div></div>`).join('')}
+  </section>
+
+  <section class="card"><h3>2 · House reading <small>one point each, maximum 3</small></h3>
+  ${zone!=='C'?`<details id="faceD" ${faceOpen?'open':''}><summary>Check you are facing the zone</summary><p class="muted">Stand at the centre of the home and point the top of your phone toward this zone. The coloured arc is the ${z.n}.</p><div id="cmpZ"></div></details>`:''}
+  <p class="muted" style="margin-top:6px">Photograph the zone (2–5 photos, daylight, no flash) to have the checklist suggested for you, or tick it by hand.</p>
+  <div class="row"><label class="b p">Take photo<input type="file" id="cam" accept="image/*" capture="environment"></label><label class="b">Choose photos<input type="file" id="gal" accept="image/*" multiple></label><button class="b" id="anBtn" ${photos.length?'':'disabled'}>Analyse</button><button class="b ${sample?'':'hide'}" id="aiBtn" ${photos.length?'':'disabled'}>AI object check</button></div>
+  <div class="thumbs" id="thumbs">${photos.map(p=>`<img src="${p.thumb}" alt="Zone photo">`).join('')}</div>
+  <p class="status" id="anStat"></p>
+  <div id="scanOut">${scan?scanHTML(scan):''}</div>
+  <div class="checks">${CK.map(([k,tt,s])=>{let sub=s;if(k==='colour')sub=z.en.length?`For ${z.n}: ${z.en.join(' or ')} dominating`:'No enemy colour is listed for this zone';
+    const auto=!h.touched[k]&&(h.sugg[k]||autoChecks(zone)[k]);
+    return `<label class="ck"><input type="checkbox" data-ck="${k}" ${c[k]?'checked':''}><span>${tt}${auto&&c[k]?`<span class="tag a">${h.sugg[k]?'from scan':'from setup'}</span>`:''}<small>${esc(sub)}</small></span></label>`}).join('')}</div>
+  </section>
+
+  <section class="card"><h3>3 · Horoscope reading <small>from Home setup</small></h3>
+  <p>${hr.v?`<b>${hr.v} of 3</b> for ${esc(hr.who)}: ${hr.g} is ${hr.why.join(', ')}.`:`No chart points: ${hr.g} is not the Mahadasha, Antardasha or Lagna lord, nor debilitated, in any chart entered.`}</p>
+  <p class="muted">Mahadasha lord +2 · Antardasha lord +1 · debilitated or afflicted +1 · Lagna lord +1, capped at 3. With no chart, this reading is 0 and the method still works with less precision.</p>
+  </section>
+
+  <section class="card"><h3>4 · Chakra self-check <small>${z.c}</small></h3>
+  <p class="muted">Sit quietly. Bring attention ${z.cp} and note simply how it feels. This is a meditative observation, not a medical examination.</p>
+  <div class="seg" role="group" aria-label="Chakra feeling">${['open','neutral','tight','numb'].map(v=>`<button data-chk="${v}" aria-pressed="${S.chakra[zone]===v}">${v}</button>`).join('')}</div>
+  <p class="status">${['tight','numb'].includes(S.chakra[zone])?(t.t>=5?'Matches a high-scoring zone: this strengthens the diagnosis.':'Tight or numb, but the zone is not high-scoring yet. Note it and watch.'):''}</p>
+  </section>
+
+  <details class="card"><summary>5 · Practitioner instruments (optional) <span class="muted">Chapters 11–12</span></summary>
+  <p class="muted">Take each reading twice, on separate days, before looking at the scores above. Same ruler, pendulum, wording and order every time.</p>
+  <div class="fields">
+  <label class="fld">Bovis reading 1<input type="number" data-p="inst.${zone}.b1" value="${esc(inst.b1??'')}"></label>
+  <label class="fld">Bovis reading 2<input type="number" data-p="inst.${zone}.b2" value="${esc(inst.b2??'')}"></label>
+  <label class="fld">Bovis reading 3 (if 1 and 2 differ by over 1,000)<input type="number" data-p="inst.${zone}.b3" value="${esc(inst.b3??'')}"></label>
+  <label class="fld">Lecher scale setting<input data-p="inst.${zone}.ls" value="${esc(inst.ls??'')}"></label>
+  <label class="fld">Lecher reading 1<select data-p="inst.${zone}.l1">${['','dip','neutral','rise'].map(v=>`<option value="${v}"${inst.l1===v?' selected':''}>${v||'—'}</option>`).join('')}</select></label>
+  <label class="fld">Lecher reading 2<select data-p="inst.${zone}.l2">${['','dip','neutral','rise'].map(v=>`<option value="${v}"${inst.l2===v?' selected':''}>${v||'—'}</option>`).join('')}</select></label>
+  </div>
+  <p class="status" id="instOut">${instText()}</p>
+  </details>
+
+  <div class="row"><button class="b" id="prevZ">← Previous zone</button><button class="b p" id="nextZ">Next zone →</button><a class="b" href="#priority" style="text-decoration:none">See priority</a></div>`;
+  bindZone()}
+function instText(){const i=S.inst[zone]||{},b=bovis(zone),t=total(zone).t,o=[];
+  if(b)o.push(b.need3?'Bovis readings differ by over 1,000: take a third and the middle value is recorded.':`Bovis recorded: ${b.v.toLocaleString()}. ${bovisRead(zone,t)}.`);
+  if(i.l1&&i.l2)o.push(i.l1===i.l2?`Lecher readings agree (${i.l1}).${i.l1==='dip'?' Record the zone as disturbed.':''}`:'Lecher readings disagree: do not record the zone as disturbed.');return o.join(' ')}
+function scanHTML(s){const z=Z[zone];const top=Object.entries(s.shares||{}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  return `<div style="margin-top:8px">${top.map(([k,v])=>`<div class="bar"><span>${esc(k)}${z.zc.includes(k)?'<span class="tag g">zone</span>':''}${z.en.includes(k)?'<span class="tag r">enemy</span>':''}</span><div class="track"><i style="width:${(v*100).toFixed(1)}%;background:${BK[k]||'#999'}"></i></div><em>${Math.round(v*100)}%</em></div>`).join('')}
+  <p class="muted">Light ${Math.round((s.light||0)*100)}% · busyness ${Math.min(100,Math.round((s.busy||0)*400))}%${s.objects&&s.objects.length?' · seen: '+s.objects.map(k=>esc(OBJ[k]||k)+(z.ee.includes(k)?' (enemy here)':'')).join(', '):''}${s.broken&&s.broken.length?' · broken: '+s.broken.map(esc).join('; '):''}</p>${s.notes?`<p class="muted">${esc(s.notes)}</p>`:''}</div>`}
+function bindZone(){
+  const zp=$('zp');
+  zp.querySelectorAll('[data-life]').forEach(b=>b.onclick=()=>{const [pid,v]=b.dataset.life.split(':');S.life[zone]=S.life[zone]||{};S.life[zone][pid]=S.life[zone][pid]===+v?null:+v;save();renderZone();renderDGrid()});
+  zp.querySelectorAll('[data-ck]').forEach(b=>b.onchange=()=>{const h=zh(zone);h.touched[b.dataset.ck]=true;h.checks[b.dataset.ck]=b.checked;save();renderZone();renderDGrid()});
+  zp.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{S.chakra[zone]=S.chakra[zone]===b.dataset.chk?'':b.dataset.chk;save();renderZone()});
+  zp.querySelectorAll('[data-p]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{const o=$('instOut');if(o)o.textContent=instText()})});
+  const i=TAG.indexOf(zone);$('prevZ').onclick=()=>go(TAG[(i+8)%9]);$('nextZ').onclick=()=>go(TAG[(i+1)%9]);
+  if($('faceD')){$('faceD').ontoggle=()=>{faceOpen=$('faceD').open};const zz=Z[zone];
+    compass($('cmpZ'),{target:zz.deg,color:zz.hex,guide:h=>{if(h==null)return'';const d=((zz.deg-h+540)%360)-180,a=Math.abs(d);
+      return a<=22.5?`<span class="tag g">Facing ${zz.n}</span> within ${Math.round(a)}°.`:`<span class="tag r">Turn ${d>0?'right':'left'} ${Math.round(a)}°</span> You are pointing at ${Z[sector(h)].n}.${a>45?' If you are sure of the direction, calibrate and move away from metal.':''}`}})}
+  const add=f=>{const fs=[...f].slice(0,5-photos.length);Promise.all(fs.map(loadPhoto)).then(ps=>{photos.push(...ps.filter(Boolean));$('thumbs').innerHTML=photos.map(p=>`<img src="${p.thumb}" alt="Zone photo">`).join('');$('anBtn').disabled=!photos.length;$('aiBtn').disabled=!photos.length})};
+  $('cam').onchange=e=>{add(e.target.files);e.target.value=''};$('gal').onchange=e=>{add(e.target.files);e.target.value=''};
+  $('anBtn').onclick=()=>{$('anStat').textContent='Analysing…';setTimeout(analyse,20)};$('aiBtn').onclick=aiCheck}
+function go(z){zone=z;photos=[];an=null;renderDGrid();renderZone();$('zp').scrollIntoView({behavior:'smooth',block:'start'})}
+function loadPhoto(f){return new Promise(res=>{const url=URL.createObjectURL(f);const im=new Image();
+  im.onload=()=>{const sc=w=>{const c=document.createElement('canvas');const r=w/Math.max(im.width,im.height);c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c};
+    const a=sc(200),t=sc(120),big=sc(768);URL.revokeObjectURL(url);res({a,thumb:t.toDataURL('image/jpeg',.7),big})};
+  im.onerror=()=>{URL.revokeObjectURL(url);res(null)};im.src=url})}
+function classify(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;const s=d===0?0:d/(1-Math.abs(2*l-1));let h=0;
+  if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}
+  if(l<0.16)return'black';if(l>0.74&&h>=20&&h<=70&&s>=0.1&&s<0.55)return'off-white';
+  if(s<0.14||d<0.07){if(l>0.85)return'white';if(l>0.6)return'silver';if(l>0.3)return'grey';return'black'}
+  if(h<12||h>=345)return l<0.25?'brown':'red';if(h<40)return l<0.42?'brown':'orange';if(h<68)return l<0.35?'brown':'yellow';
+  if(h<170)return'green';if(h<255)return'blue';if(h<290)return'purple';return'pink'}
+function analyse(){const tot={};let lum=0,edge=0,px=0,ep=0;
+  photos.forEach(p=>{const c=p.a,w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;const gr=new Float32Array(w*h);
+    for(let i=0,j=0;i<d.length;i+=4,j++){const k=classify(d[i],d[i+1],d[i+2]);tot[k]=(tot[k]||0)+1;const L=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2];gr[j]=L;lum+=L/255;px++}
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;const gx=-gr[i-w-1]-2*gr[i-1]-gr[i+w-1]+gr[i-w+1]+2*gr[i+1]+gr[i+w+1];const gy=-gr[i-w-1]-2*gr[i-w]-gr[i-w+1]+gr[i+w-1]+2*gr[i+w]+gr[i+w+1];if(Math.hypot(gx,gy)>110)edge++;ep++}});
+  const shares={};Object.keys(tot).forEach(k=>shares[k]=+(tot[k]/px).toFixed(4));
+  const h=zh(zone),z=Z[zone];const prev=h.scan||{};h.scan={shares,light:lum/px,busy:ep?edge/ep:0,objects:prev.objects||[],broken:prev.broken||[],notes:prev.notes||'',time:Date.now()};
+  const es=z.en.reduce((a,k)=>a+(shares[k]||0),0);h.sugg.colour=es>0.2;h.sugg.dark=h.scan.light<0.28;h.sugg.clutter=!!(h.sugg.clutterAi||Math.min(100,h.scan.busy*400)>65);
+  save();renderZone();renderDGrid();$('anStat').textContent='Analysis done. Confirm each tick below.'}
+async function aiCheck(){if(!sample||!photos.length)return;$('aiBtn').disabled=true;$('anStat').textContent='Asking Claude to look at the photos…';
+  try{const lim=await sample.limits();if(!lim||!lim.images){$('anStat').textContent='Image analysis is not available here.';return}
+    const blobs=await Promise.all(photos.map(p=>new Promise(r=>p.big.toBlob(r,'image/jpeg',.8))));
+    const prompt='You are helping with a home Vastu zone check. The photos show one zone (a corner or area) of a home. Report only what is clearly visible. Allowed object keys: '+Object.keys(OBJ).join(', ')+'. Reply with ONLY a JSON object, no other text: {"objects":[keys present],"clutter":0-3 (0 tidy, 3 very cluttered),"broken":[short descriptions of visibly broken, dead or discarded items],"notes":"one or two plain sentences on what stands out"}.';
+    const r=await sample(prompt,{images:blobs,modelTier:'default'});const tx=r.text||'';const j=JSON.parse(tx.slice(tx.indexOf('{'),tx.lastIndexOf('}')+1));
+    const h=zh(zone),z=Z[zone];const objs=(Array.isArray(j.objects)?j.objects:[]).filter(k=>OBJ[k]);const broken=Array.isArray(j.broken)?j.broken.slice(0,6).map(String):[];
+    h.scan=Object.assign(h.scan||{shares:{},light:0,busy:0},{objects:objs,broken,notes:String(j.notes||''),time:Date.now()});
+    h.sugg.enemy=objs.some(k=>z.ee.includes(k));h.sugg.toilet=objs.some(k=>k==='toilet'||k==='dustbin');h.sugg.clutterAi=(+j.clutter||0)>=2||broken.length>0;
+    h.sugg.clutter=!!(h.sugg.clutterAi||Math.min(100,(h.scan.busy||0)*400)>65);save();renderZone();renderDGrid();$('anStat').textContent='AI check done. Confirm each tick yourself.'}
+  catch(e){const st=$('anStat');if(!st)return;if(e&&e.code==='not_granted'){sample=null;st.textContent='AI check was not allowed; on-phone analysis still works.'}else if(e&&e.code==='rate_limited')st.textContent='Too many requests just now. Try again in a minute.';else st.textContent='The AI check did not return a usable answer. Try again or tick the checklist by hand.'}
+  finally{const b=$('aiBtn');if(b)b.disabled=!photos.length}}
+
+/* ---------- priority ---------- */
+function ranked(){return TAG.map(z=>({z,...total(z)})).sort((a,b)=>b.t-a.t||TIE.indexOf(a.z)-TIE.indexOf(b.z))}
+function renderPriority(){const R=ranked();const byZ=Object.fromEntries(R.map(r=>[r.z,r]));
+  $('pGrid').innerHTML=GRID.map(z=>{const r=byZ[z],b=band(r.t);return tileHTML(z,`<span class="pill">${r.t}/9 · ${BANDS[b][0]}</span>`,BANDCOL[b],b===1?'#2a1f00':'#fff',false)}).join('');
+  const now=R.filter(r=>r.t>=5&&r.high>=2).slice(0,3);const watch1=R.filter(r=>r.t>=5&&r.high<2);
+  const any=R.some(r=>r.t>0);
+  $('pTitle').textContent=!any?'Score the zones first':now.length?`Begin with ${now.map(r=>Z[r.z].n).join(', ')}`:'No confirmed priority zones yet';
+  $('pTop').innerHTML=!any?'<p class="muted">Go to Diagnose and give each zone its life and house readings. Chart facts from Home setup are added automatically.</p>':
+    (now.map((r,i)=>{const z=Z[r.z],c=effChecks(r.z);return `<div class="card pcard" style="--zc:${z.hex}"><h3>${i+1}. ${z.n} · ${r.t}/9 <span class="tag ${band(r.t)===3?'r':'a'}">${BANDS[band(r.t)][0]}</span></h3>
+      <p class="muted">Life ${r.l} · house ${r.h} · horoscope ${r.r}. ${BANDS[band(r.t)][1]}.</p>
+      <ul class="cor">${z.cor.map(([t,w])=>`<li class="${w!=='always'&&c[w]?'hit':''}">${esc(t)}</li>`).join('')}</ul>
+      <p class="mantra">${z.m}</p><p class="muted" style="margin:0">After Shreem 9 times: 108 on ${z.day}, seated in the ${z.n}. Full correction plans come in the next pass.</p></div>`}).join('')||'<p class="muted">No zone has reached 5 with at least two high readings. Keep up the weekly rhythm and re-score in 21 days.</p>')+
+    (watch1.length?`<div class="card"><h3>Watch, not correct</h3><p class="muted">${watch1.map(r=>`${Z[r.z].n} (${r.t}/9)`).join(', ')}: high on only one of the three readings. Watch for 21 days and re-score.</p></div>`:'');
+  $('pTable').tBodies[0].innerHTML=R.map(r=>{const z=Z[r.z],b=band(r.t),ch=S.chakra[r.z]||'',bv=bovis(r.z);
+    return `<tr><td><b>${z.n}</b> <span class="muted">${z.g}</span></td><td class="n">${lifeScore(r.z).v==null?'–':r.l}</td><td class="n">${r.h}</td><td class="n">${r.r}</td><td class="n"><b>${r.t}</b></td><td class="band-${b}">${BANDS[b][0]}</td><td class="n">${r.high} of 3</td><td>${esc(ch)}${['tight','numb'].includes(ch)&&r.t>=5?' <span class="tag g">confirms</span>':''}</td><td>${bv?(bv.need3?'take a third':esc(bv.v.toLocaleString())+' · '+esc(bovisRead(r.z,r.t))):''}</td></tr>`}).join('');
+  $('pPat').innerHTML=patterns(byZ).map(p=>`<li>${p}</li>`).join('')||'<li class="muted">Patterns appear once zones are scored.</li>'}
+function patterns(Y){const o=[],hot=z=>Y[z].h>=2,hi=z=>Y[z].t>=5;
+  const E=hot('E'),W=hot('W');if(E||W)o.push(`<b>East–West axis:</b> ${E&&W?'low confidence and poor sleep together, a sense of drifting. Clear the East first, then cool the West.':E?'peaceful but unrecognised, "nobody sees me". Open and light the East.':'busy and visible but unable to switch off. Cool and quiet the West.'}`);
+  const N=hot('N'),So=hot('S');if(N||So)o.push(`<b>North–South axis:</b> ${N&&So?'confusion and delays together, anxiety about the future. Start with the South (remove the dead), then open the North.':N?'disciplined but directionless, "busy but going nowhere". Clear the North and write the goal.':'good ideas, never finished; constant lateness. Clear and order the South.'}`);
+  const SE=hot('SE'),NE=hot('NE');if(SE||NE)o.push(`<b>Fire and water:</b> ${SE&&NE?'burn-out and broken flow; health and marriage under strain. Correct the North-East first, then the South-East.':SE?'effort without results; cash dries up. Strengthen the South-East fire and keep water out of it.':'relationships and creativity strained, life feels dry. Separate any fire from the North-East and add clean water.'}`);
+  const nw=hot('NW'),sw=hot('SW'),c=hot('C');if(nw&&sw&&c)o.push('<b>North-West, South-West and Centre:</b> instability, loneliness and misfortune together. Centre first, then South-West, then North-West.');
+  else{if(nw)o.push('<b>North-West stagnant:</b> wealth may be held but support is missing. Open and ventilate the North-West.');if(sw)o.push('<b>South-West weak:</b> busy and connected, but nothing stays. Strengthen and order the South-West.');if(c)o.push('<b>Centre blocked:</b> growth and faith stall. Cleaning and lightening the Centre is often the single most effective correction in a troubled home.')}
+  if(hot('E')&&!(SE&&NE))o.push('<b>East feeds both corners:</b> a blocked East weakens the South-East fire and the North-East water at once. Check both.');
+  Object.keys(NEI).forEach(k=>{if(hi(k)){const nb=NEI[k].filter(n=>Y[n].t>=3);if(nb.length)o.push(`<b>${Z[k].n} and its neighbours:</b> ${nb.map(n=>Z[n].n).join(' and ')} also score ${nb.map(n=>Y[n].t).join(' and ')}. A troubled corner often draws on its neighbours.`)}});
+  Object.entries(OPP).forEach(([a,b])=>{if(TAG.indexOf(a)<TAG.indexOf(b)&&hi(a)!==hi(b)){const x=hi(a)?a:b,y=hi(a)?b:a;if(Y[y].t<=2)o.push(`<b>Opposites:</b> ${Z[x].n} is high while ${Z[y].n} looks healthy. A problem in one zone can show up as a symptom in its opposite, so read both.`)}});
+  if(S.home.weight==='N')o.push('<b>Weight rule reversed:</b> the North half is heavier than the South. Residents tend to hold what they should release. Moving even two heavy items from North to South often helps.');
+  if(S.home.open==='W')o.push('<b>West more open than East:</b> the crown cannot close at night. Add curtains and a solid element in the West; open the East.');
+  if(S.home.centre&&S.home.centre!=='none')o.push(`<b>Centre:</b> a ${esc(S.home.centre)} in the Brahmasthan is among the most serious internal defects. Correct around it, never on it.`);
+  return o}
+function summary(){const R=ranked(),h=S.home;const L=[`Beejmantra Vastu: ${h.label||'home'} (${h.type||''})`,`Date: ${new Date().toLocaleDateString()}`,''];
+  const now=R.filter(r=>r.t>=5&&r.high>=2).slice(0,3);L.push(now.length?'Begin with: '+now.map(r=>`${Z[r.z].n} ${r.t}/9`).join(', '):'No confirmed priority zones yet','');
+  L.push('Zone | life + house + horoscope = total');R.forEach(r=>L.push(`${Z[r.z].n}: ${r.l} + ${r.h} + ${r.r} = ${r.t} (${BANDS[band(r.t)][0]})`));
+  const P=S.people.filter(p=>p.maha||p.antar||p.lagna);if(P.length){L.push('','Charts:');P.forEach(p=>L.push(`${p.name||'Person'}: Lagna ${p.lagna||'–'}, Maha ${p.maha||'–'}, Antar ${p.antar||'–'}${(p.debil||[]).length?', debilitated '+p.debil.join('/'):''}`))}
+  return L.join('\n')}
+function readingsJSON(){const t=new Date().toISOString(),o=[];const add=(zone,sensor,value,unit)=>o.push({session:S.home.label||'local',zone,sensor,value,unit,device:'web-companion',time:t});
+  TAG.forEach(z=>{const r=total(z);add(z,'life_score',r.l,'0-3');add(z,'house_score',r.h,'0-3');add(z,'horoscope_score',r.r,'0-3');add(z,'priority_total',r.t,'0-9');
+    const s=S.house[z]&&S.house[z].scan;if(s){Object.entries(s.shares||{}).forEach(([k,v])=>add(z,'colour_share:'+k,v,'fraction'));add(z,'light_relative',+(s.light||0).toFixed(3),'0-1');(s.objects||[]).forEach(k=>add(z,'object:'+k,1,'present'))}
+    const b=bovis(z);if(b&&b.v)add(z,'bovis',b.v,'BU (practitioner reading)');if(S.chakra[z])add(z,'chakra_self_check',S.chakra[z],'label')});return JSON.stringify(o,null,1)}
+const copy=(s,msg)=>{try{navigator.clipboard.writeText(s).then(()=>$('pStat').textContent=msg,()=>$('pStat').textContent='Copy was blocked by the browser.')}catch(e){$('pStat').textContent='Copy is not available here.'}};
+$('cpSum').addEventListener('click',()=>copy(summary(),'Summary copied. Paste it into WhatsApp.'));
+$('cpJson').addEventListener('click',()=>copy(readingsJSON(),'Readings copied in the shared reading format.'));
+$('pGrid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){zone=t.dataset.k;location.hash='diagnose'}});
+
+function initAll(){renderCuts();renderPeople();renderConsent();bindFields();northOut();compass($('cmpN'),{});route()}
+initAll();
+if(window.claude&&typeof claude.use==='function'){claude.use('sample').then(s=>{if(s){sample=s;const b=$('aiBtn');if(b)b.classList.remove('hide')}}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
