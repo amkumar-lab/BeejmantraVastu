@@ -224,6 +224,7 @@ pre,.scroll{overflow-x:auto}
 
 <footer class="band"><div class="wrap">Based on Dr Gaurav Shukla's Beejmantra Vastu (9 Navagraha · 9 Directions · 9 Chakras). Prototype, first pass: Setup and Diagnose. Camera and instrument readings are aids to the practitioner's attention, not measurements. A Vastu reading is not a medical, legal, financial, structural or safety assessment; take any such concern to a qualified professional.</div></footer>
 
+<script src="kundali-engine.js"></script>
 <script>
 {
 const Z={
@@ -325,10 +326,58 @@ function renderPeople(){$('people').innerHTML=S.people.map((p,i)=>{
   <label class="fld">Mahadasha lord<select data-pp="${i}.maha">${gOpt(p.maha)}</select></label>
   <label class="fld">Antardasha lord<select data-pp="${i}.antar">${gOpt(p.antar)}</select></label>
   </div>
+  ${birthHTML(p,i)}
   <label class="fld">Main concern<input data-pp="${i}.concern" value="${esc(p.concern)}" placeholder="e.g. poor sleep, money stuck"></label>
   <div><span class="muted">Debilitated or heavily afflicted:</span><div class="chips">${GR.map(g=>`<button class="chip" data-db="${i}:${g}" aria-pressed="${(p.debil||[]).includes(g)}">${g}</button>`).join('')}</div></div>
   <label class="ck" style="padding:6px 10px"><input type="checkbox" data-pp="${i}.sade" ${p.sade?'checked':''}><span>Sade Sati running<small>Re-read the West (Moon) and North-West (Saturn) when it begins or ends</small></span></label>
   <div class="row" style="justify-content:space-between"><span class="muted">${pz.length?'Priority zones from this chart: '+pz.map(z=>Z[z].n).join(', '):'No chart facts yet'}</span>${S.people.length>1?`<button class="b" data-rm="${i}">Remove</button>`:''}</div></div>`}).join('')}
+const jdDate=jd=>new Date((jd-2440587.5)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function birthHTML(p,i){const b=p.birth||{},cc=b.cc||'IN',ok=typeof Kundali!=='undefined';
+  if(!ok)return '<p class="muted">Chart calculator not loaded: enter the chart facts by hand.</p>';
+  return `<details class="card" style="padding:10px 12px;background:var(--card)" ${p.calc||!(p.lagna||p.maha)?'open':''}><summary>Birth details: calculate the chart</summary>
+  <p class="muted">Enter the clock time from the birth record. The time zone, including India's 1942–45 war time and daylight saving abroad, is applied from the place.</p>
+  <div class="fields">
+  <label class="fld">Date of birth<input type="date" data-bd="${i}.date" value="${esc(b.date||'')}"></label>
+  <label class="fld">Time of birth<input type="time" data-bd="${i}.time" value="${esc(b.time||'')}"></label>
+  <label class="fld">Country<select data-bd="${i}.cc">${Object.keys(COUNTRIES).map(c=>`<option value="${c}"${c===cc?' selected':''}>${esc(COUNTRIES[c][0])}</option>`).join('')}</select></label>
+  <label class="fld">Place of birth<input data-bd="${i}.place" list="pl-${i}" value="${esc(b.place||'')}" placeholder="Start typing a town" autocomplete="off"><datalist id="pl-${i}">${PLACES.filter(x=>x.cc===cc).map(x=>`<option value="${esc(placeLabel(x))}">`).join('')}</datalist></label>
+  </div>
+  <details style="margin-top:6px"><summary class="muted">Place not in the list?</summary><p class="muted">Pick the nearest town (within about 50 km the chart comes out the same), or enter the coordinates (in Google Maps, right-click the spot to copy them).</p>
+  <div class="fields"><label class="fld">Latitude<input type="number" step="0.0001" data-bd="${i}.lat" value="${esc(b.lat??'')}"></label><label class="fld">Longitude<input type="number" step="0.0001" data-bd="${i}.lon" value="${esc(b.lon??'')}"></label></div></details>
+  <div class="row"><button class="b p" data-calc="${i}">Calculate chart</button></div>
+  <div class="status" id="cst-${i}">${p.calc?calcText(p):''}</div></details>`}
+function calcText(p){const c=p.calc,K=Kundali;if(!c)return'';
+  return `<p><b>Lagna</b> ${K.SIGNS[c.lagna]} (lord ${esc(p.lagna)}) · <b>Moon</b> ${K.SIGNS[c.moon]}, ${esc(c.nak)} nakshatra</p>
+  <p><b>Running now:</b> ${esc(c.maha)} Mahadasha / ${esc(c.antar)} Antardasha, until ${jdDate(c.antarEnd)}; then ${esc(c.nextMaha)} / ${esc(c.nextAntar)}. Re-read the zones when it changes (Chapter 16).</p>
+  <p><b>Debilitated:</b> ${c.debil.length?c.debil.map(esc).join(', '):'none'} · <b>Sade Sati:</b> ${c.sade?'yes, '+esc(c.sade):'no'}</p>
+  <p class="muted">The chart fields above were filled from this calculation. Add any heavily afflicted Graha by hand. Check one or two charts against a trusted kundali tool before relying on it; birth time matters most for the Lagna.</p>`}
+function calcChart(i){const p=S.people[i],b=p.birth||{},st=$('cst-'+i),K=Kundali;const fail=t=>{st.innerHTML=`<p>${t}</p>`};
+  if(!b.date||!b.time)return fail('Enter the date and time of birth.');
+  if(b.lat==null||b.lat===''||b.lon==null||b.lon==='')return fail('Choose the place of birth from the list, or enter its coordinates.');
+  const [y,mo,d]=b.date.split('-').map(Number),[h,mi]=b.time.split(':').map(Number),lat=+b.lat,lon=+b.lon;
+  if(!(y>=1800&&y<=2100))return fail('Charts are supported for births from 1800 to 2100.');
+  if(Math.abs(lat)>66)return fail('Latitudes beyond ±66° are not supported for the Lagna.');
+  const zone=b.zone||COUNTRIES[b.cc||'IN'][1];let off;try{off=wallOffset(zone,y,mo,d,h,mi)}catch(e){off=5.5}
+  const c=K.computeChart({year:y,month:mo,day:d,hour:h,minute:mi,tzOffsetHours:off,lat,lon});
+  const now=Date.now()/864e5+2440587.5,ms=c.dasha.mahas;let mI=ms.findIndex(x=>now>=x.start&&now<x.end);
+  if(mI<0)return fail('The current date falls outside the 120-year dasha cycle for this birth.');
+  const m=ms[mI],aI=m.sub.findIndex(x=>now>=x.start&&now<x.end),a=m.sub[aI];
+  const nx=aI<8?{maha:m.lord,antar:m.sub[aI+1].lord}:{maha:ms[(mI+1)%9].lord,antar:ms[(mI+1)%9].sub[0].lord};
+  const debil=c.planets.filter(x=>x.dignity==='Debilitated').map(x=>x.name);
+  const t=K.tropical(now),sat=Math.floor((((t.lons.Saturn-K.lahiri(t.jdTT))%360)+360)%360/30),moon=c.byName.Moon.sign,hh=(sat-moon+12)%12+1;
+  const sade={12:'rising phase',1:'peak phase',2:'setting phase'}[hh]||'';
+  Object.assign(p,{lagna:K.SIGN_LORD[c.lagna.sign],maha:m.lord,antar:a.lord,debil,sade:!!sade});
+  p.calc={lagna:c.lagna.sign,moon,nak:c.byName.Moon.nakshatra.name,maha:m.lord,antar:a.lord,antarEnd:a.end,mahaEnd:m.end,nextMaha:nx.maha,nextAntar:nx.antar,debil,sade,off,at:Date.now()};
+  save();renderPeople()}
+$('people').addEventListener('input',e=>{const k=e.target.dataset.bd;if(!k||e.target.tagName==='SELECT')return;const [i,f]=k.split('.'),p=S.people[+i];const b=p.birth||(p.birth={cc:'IN'});
+  b[f]=e.target.value;
+  if(f==='place'){const t=b.place.trim().toLowerCase(),list=PLACES.filter(x=>x.cc===(b.cc||'IN'));const m=list.find(x=>placeLabel(x).toLowerCase()===t)||list.find(x=>x.name.toLowerCase()===t);
+    if(m){b.lat=m.lat;b.lon=m.lon;b.zone=m.zone;const la=document.querySelector(`[data-bd="${i}.lat"]`),lo=document.querySelector(`[data-bd="${i}.lon"]`);if(la)la.value=m.lat;if(lo)lo.value=m.lon}}
+  if(f==='lat'||f==='lon')b[f]=e.target.value===''?'':+e.target.value;
+  save()});
+$('people').addEventListener('change',e=>{const k=e.target.dataset.bd;if(!k||e.target.tagName!=='SELECT')return;const [i]=k.split('.'),p=S.people[+i];const b=p.birth||(p.birth={});
+  b.cc=e.target.value;b.place='';b.lat='';b.lon='';b.zone=COUNTRIES[b.cc][1];save();renderPeople()});
+$('people').addEventListener('click',e=>{const c=e.target.closest('[data-calc]');if(c)calcChart(+c.dataset.calc)});
 $('people').addEventListener('input',e=>{const p=e.target.dataset.pp;if(!p||e.target.tagName!=='INPUT'||e.target.type==='checkbox')return;const [i,f]=p.split('.');S.people[+i][f]=e.target.value;save()});
 $('people').addEventListener('change',e=>{const p=e.target.dataset.pp;if(!p)return;const [i,f]=p.split('.');S.people[+i][f]=e.target.type==='checkbox'?e.target.checked:e.target.value;save();if(e.target.tagName==='SELECT'||e.target.type==='checkbox')renderPeople()});
 $('people').addEventListener('click',e=>{const d=e.target.closest('[data-db]');if(d){const [i,g]=d.dataset.db.split(':');const a=S.people[+i].debil||(S.people[+i].debil=[]);const k=a.indexOf(g);k<0?a.push(g):a.splice(k,1);save();renderPeople();return}
