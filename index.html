@@ -5,42 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beejmantra Vastu Companion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm practitioner's instrument — exact, unhurried, respectful of the tradition
-   IDEA: the 9-square Vastu mandala as a working dial; each square is a zone of the home
-   PICTURE: the coloured 3×3 grid, North up; in Priority it becomes a heat map of scores
-   COLOUR and TYPE: white ground, deep ink, saffron accent (Shreem); zone colours as fields; Mukta + Noto Serif Devanagari
+   IDEA: a healing garden doorway: tulsi-green jaali lintel, marigold toran, the Vastu mandala framed inside
+   PICTURE: the coloured 3×3 grid, North up, in a mandala frame; in Priority it becomes a heat map
+   COLOUR and TYPE: tulsi green, haldi, marigold on white; zone colours as fields; Rozha One + Mukta + Noto Serif Devanagari
    LAYOUT: three views (Setup, Diagnose, Priority); grid left / panel right; stacks on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13120f);--ink:light-dark(#1d1b16,#efebe2);--mut:light-dark(#625d52,#a9a397);--line:light-dark(#e4e0d6,#34312a);--card:light-dark(#f6f4ef,#1c1a16);--acc:#d9730d;--ok:#2f8a4a;--warn:#c0392b}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b130e);--ink:light-dark(#13201a,#eaf2ec);--mut:light-dark(#53655a,#9db3a5);--line:light-dark(#dce8df,#22362a);--card:light-dark(#f3f8f4,#101d15);--acc:light-dark(#15803d,#6ad08f);--btn:#15803d;--teal:#1d5c3a;--teal2:#123d27;--haldi:#f2b705;--ok:#2f8a4a;--warn:#c0392b;--soft:light-dark(#eaf6ee,#13261a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(18px,3vw,40px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(30px,4.6vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
-h2{font-size:24px;line-height:1.15;margin:0 0 8px}
+h1{font:400 clamp(32px,5vw,48px)/1.05 "Rozha One",Georgia,serif;margin:0 0 4px;text-wrap:balance}
+h2{font:400 26px/1.15 "Rozha One",Georgia,serif;margin:0 0 8px}
+.dev{font:400 clamp(18px,2.4vw,24px)/1.2 "Rozha One",serif;color:var(--haldi);margin:0 0 8px}
 h3{font-size:17px;margin:0 0 6px}
 p{margin:0 0 8px}
 .sub{color:var(--mut);max-width:70ch}
-.top{border-bottom:1px solid var(--line);padding-bottom:0}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:14px}
-nav.tabs a{flex:none;padding:10px 16px;border-radius:10px 10px 0 0;text-decoration:none;color:var(--mut);font-weight:600;border:1px solid transparent;border-bottom:0}
-nav.tabs a[aria-current=page]{color:var(--ink);background:var(--card);border-color:var(--line)}
+.top{position:relative;background-color:var(--teal);color:#f3efe4;padding-bottom:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M28 6 L50 28 L28 50 L6 28 Z'/%3E%3Ccircle cx='28' cy='28' r='9'/%3E%3Cpath d='M28 19 Q33 28 28 37 Q23 28 28 19 Z M19 28 Q28 23 37 28 Q28 33 19 28 Z'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='56' cy='0' r='4'/%3E%3Ccircle cx='0' cy='56' r='4'/%3E%3Ccircle cx='56' cy='56' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme=dark] .top{background-color:var(--teal2)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top{background-color:var(--teal2)}}
+.top .sub{color:#d6e9dc}
+.toran{height:22px;background:radial-gradient(circle at 11px 6px,#f59e0b 5px,#ea7c07 6px,transparent 7px) 0 0/22px 22px repeat-x,linear-gradient(135deg,transparent 50%,#2f7d3b 50%) 0 10px/11px 12px repeat-x,linear-gradient(225deg,transparent 50%,#3c9a4a 50%) 11px 10px/11px 12px repeat-x;background-color:var(--bg)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:18px}
+nav.tabs a{flex:none;padding:11px 18px;border-radius:14px 14px 0 0;text-decoration:none;color:#d9ecdf;font-weight:600}
+nav.tabs a em{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;padding:1px 8px;border-radius:10px;background:rgba(255,255,255,.16)}
+nav.tabs a em:empty{display:none}
+nav.tabs a[aria-current=page] em{background:var(--soft);color:var(--acc)}
+nav.tabs a:hover{background:rgba(255,255,255,.08)}
+nav.tabs a[aria-current=page]{color:var(--ink);background:var(--bg);box-shadow:inset 0 3px 0 var(--haldi)}
 .main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
 .stickyc{position:sticky;top:12px}
 .cards{display:grid;gap:14px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .compass{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin:0 2px 6px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;aspect-ratio:1;max-width:500px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;aspect-ratio:1;max-width:500px;width:100%;padding:10px;border:3px double light-dark(#b7d0bf,#34503e);border-radius:18px;background:light-dark(#fbfcf8,#0e1a12);box-shadow:0 0 0 6px var(--bg),0 0 0 7px light-dark(#e3eee6,#21352a)}
 .tile{border:0;border-radius:10px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font:inherit;color:var(--tc);background:var(--tb);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.12);transition:transform .15s}
 .tile b{font-size:clamp(15px,2.3vw,19px);line-height:1.1}
 .tile span{font-size:13px;opacity:.88;line-height:1.25}
 .tile:hover{transform:translateY(-2px)}
-.tile[aria-pressed=true]{outline:4px solid var(--acc);outline-offset:3px}
+.tile[aria-pressed=true]{outline:4px solid var(--haldi);outline-offset:3px}
 .pill{font-size:13px;font-weight:700;align-self:flex-end;background:rgba(255,255,255,.8);color:#1d1b16;border-radius:20px;padding:0 8px}
 .hint{color:var(--mut);font-size:14px;margin:10px 0 0;max-width:500px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .card h3 small{font-weight:400;color:var(--mut);font-size:14px;margin-left:6px}
 .muted{color:var(--mut);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
@@ -48,15 +56,16 @@ nav.tabs a[aria-current=page]{color:var(--ink);background:var(--card);border-col
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 input,select,textarea{font:16px Mukta,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:90px}
-button.b,label.b{font:600 16px Mukta,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-button.p,label.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button.b,label.b,a.b{font:600 16px Mukta,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.p,label.p,a.b.p{background:var(--btn);border-color:var(--btn);color:#fff}
+button.b:hover,label.b:hover{border-color:var(--acc)}
 button.b:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 label.b input{position:absolute;width:1px;height:1px;opacity:0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{font:600 15px Mukta;min-width:44px;min-height:40px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;border-left:1px solid var(--line);padding:0 10px}
 .seg button:first-child{border-left:0}
-.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.seg button[aria-pressed=true]{background:var(--btn);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .chip{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--mut);background:var(--bg)}
 button.chip{cursor:pointer;min-height:32px;font:13px Mukta}
@@ -73,7 +82,7 @@ button.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);col
 .track i{display:block;height:100%;border-radius:6px}
 .bar em{font-style:normal;text-align:right;white-space:nowrap}
 .tag{font-size:12px;border-radius:12px;padding:0 7px;margin-left:4px;white-space:nowrap}
-.tag.g{background:rgba(47,138,74,.15);color:var(--ok)}.tag.r{background:rgba(192,57,43,.14);color:var(--warn)}.tag.a{background:rgba(217,115,13,.15);color:var(--acc)}
+.tag.g{background:rgba(47,138,74,.15);color:var(--ok)}.tag.r{background:rgba(192,57,43,.14);color:var(--warn)}.tag.a{background:rgba(242,183,5,.2);color:light-dark(#8a5a00,#f2c94c)}.tag.d{background:rgba(21,128,61,.14);color:var(--acc)}
 .checks{display:grid;gap:6px;margin-top:6px}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
 .ck input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:var(--acc);flex:none}
@@ -99,8 +108,24 @@ ul.cor{margin:6px 0 0;padding-left:20px}ul.cor li{margin:3px 0}ul.cor li.hit{fon
 .cmp .read{font-size:28px;font-weight:700;line-height:1.1}
 .cmp .dir{font-size:15px;margin:2px 0 6px}
 @media(max-width:480px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp svg{margin:0 auto}}
+.coachband{padding-top:18px;padding-bottom:0}
+.coach{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 16px;align-items:start;background:var(--soft);border:1px solid light-dark(#cde3d4,#24442f);border-radius:18px;padding:16px 18px}
+.coach .ic{width:52px;height:52px;grid-row:1/span 4;grid-column:1}.coach>*:not(.ic){grid-column:2}
+.coach .k{font-size:14px;color:var(--acc);font-weight:700;margin:0}
+.coach h3{font:400 23px/1.2 "Rozha One",Georgia,serif;margin:0}
+.coach p{margin:2px 0 0;max-width:70ch}
+.coach .why{font-size:14px;color:var(--mut)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 2px;max-width:420px}.prog i{display:block;height:100%;background:var(--btn);border-radius:3px;transition:width .4s}
+.clist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.clist button{font:600 13px Mukta;min-height:34px;padding:2px 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--mut);cursor:pointer}
+.clist button.ok{color:var(--acc);border-color:light-dark(#b5d9c1,#2c5a3c)}.clist button.cur{border-color:var(--haldi);color:var(--ink);box-shadow:0 0 0 2px rgba(242,183,5,.35)}
+.wsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+.wsteps div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.wsteps b{display:block;font:400 18px "Rozha One",serif;color:var(--acc)}
+.pulse{animation:pulse 1.8s ease-out}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,183,5,.8)}100%{box-shadow:0 0 0 14px rgba(242,183,5,0)}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}.prog i{transition:none}}
+@media(max-width:600px){.coach{grid-template-columns:minmax(0,1fr)}.coach>*:not(.ic){grid-column:1}.coach .ic{display:none}.wsteps{grid-template-columns:minmax(0,1fr)}}
 .hide{display:none!important}
-footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer{color:#d6e9dc;font-size:13px;background:var(--teal)}
 pre,.scroll{overflow-x:auto}
 @media(max-width:900px){.main,.two{grid-template-columns:minmax(0,1fr)}.stickyc{position:static}.grid{max-width:420px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -111,14 +136,17 @@ pre,.scroll{overflow-x:auto}
 <body>
 <header class="band top"><div class="wrap">
 <h1>Beejmantra Vastu Companion</h1>
+<p class="dev" lang="hi">बीजमंत्र वास्तु · ९ ग्रह · ९ दिशा · ९ चक्र</p>
 <p class="sub">Dr Gaurav Shukla's 9-zone method, step by step: set up the home, read every zone through life, house and horoscope, and get the priority score out of 9 that decides where corrections begin.</p>
-<nav class="tabs" aria-label="Steps"><a href="#setup" data-v="setup">1 · Home setup</a><a href="#diagnose" data-v="diagnose">2 · Diagnose</a><a href="#priority" data-v="priority">3 · Priority</a></nav>
+<nav class="tabs" aria-label="Steps"><a href="#setup" data-v="setup">1 · Home setup<em id="b-setup"></em></a><a href="#diagnose" data-v="diagnose">2 · Diagnose<em id="b-diagnose"></em></a><a href="#priority" data-v="priority">3 · Priority<em id="b-priority"></em></a></nav>
 </div></header>
+<div class="toran" aria-hidden="true"></div>
+<section class="band coachband" aria-live="polite"><div class="wrap"><div class="coach" id="coach"></div></div></section>
 
 <!-- SETUP -->
 <main id="v-setup" class="band"><div class="wrap two">
 <div class="cards">
-<section class="card"><h3>The home</h3>
+<section class="card" id="c-home"><h3>The home</h3>
 <div class="fields">
 <label class="fld">Name or label<input data-p="home.label" placeholder="e.g. Sharma flat, Pune"></label>
 <label class="fld">Type<select data-p="home.type"><option>Flat</option><option>Independent house</option><option>Shop</option><option>Office</option><option>Factory</option></select></label>
@@ -128,7 +156,7 @@ pre,.scroll{overflow-x:auto}
 <label class="fld">Years lived here<input type="number" min="0" data-p="home.years"></label>
 </div></section>
 
-<section class="card"><h3>Capture North <small>Chapter 4</small></h3>
+<section class="card" id="c-north"><h3>Capture North <small>Chapter 4</small></h3>
 <p class="muted">Calibrate the phone (move it in a figure-of-eight), hold it flat and level, away from metal. Take three readings in different spots, at least one outdoors, each time pointing the top of the phone the way the same long wall faces.</p>
 <div id="cmpN"></div>
 <div class="row"><button class="b" data-save="n1">Save as reading 1</button><button class="b" data-save="n2">Save as reading 2</button><button class="b" data-save="n3">Save as reading 3</button><button class="b" data-save="ent">Save as main entrance</button></div>
@@ -144,7 +172,8 @@ pre,.scroll{overflow-x:auto}
 <div id="northOut" class="status" style="margin-top:10px"></div>
 </section>
 
-<section class="card"><h3>Shape of the home <small>Chapter 5</small></h3>
+<section class="card" id="c-shape"><h3>Shape of the home <small>Chapter 5</small></h3>
+<div class="row" style="margin:0 0 8px"><button class="b" id="plainRect">My home is a plain rectangle</button><span class="status" id="plainMsg"></span></div>
 <p class="muted">Draw the bounding rectangle square to North and cut it into nine. Mark any zone that is partly missing (cut) or projects outward (extension).</p>
 <div class="scroll"><table class="stack" id="cutTable"><thead><tr><th>Zone</th><th>Cut</th><th>Extension</th></tr></thead><tbody></tbody></table></div>
 <label class="fld" style="margin-top:10px">In the Centre (Brahmasthan)<select data-p="home.centre"><option value="none">Nothing heavy or impure</option><option value="staircase">Staircase or lift</option><option value="pillar">Pillar or beam</option><option value="toilet">Toilet</option><option value="kitchen">Kitchen</option></select></label>
@@ -157,13 +186,13 @@ pre,.scroll{overflow-x:auto}
 </div>
 
 <div class="cards">
-<section class="card"><h3>Household and charts <small>Chapter 3</small></h3>
+<section class="card" id="c-people"><h3>Household and charts <small>Chapter 3</small></h3>
 <p class="muted">Add the earning head and the home-maker first, then whoever has the most pressing problem. The chart facts come from any astrology app: Lagna lord, current Mahadasha and Antardasha lords, and any debilitated (Neecha) Graha. Leave them blank if there is no chart.</p>
 <div id="people" class="cards" style="margin-top:8px"></div>
 <div class="row"><button class="b" id="addP">Add person</button></div>
 </section>
 
-<section class="card"><h3>Consent and limits <small>Intake form §11</small></h3>
+<section class="card" id="c-consent"><h3>Consent and limits <small>Intake form §11</small></h3>
 <div class="checks" id="consent"></div>
 </section>
 
@@ -267,7 +296,7 @@ const KEY='bmv-companion-v2';
 const blank=()=>({home:{type:'Flat',own:'Owned',plan:'Builder or architect plan',shape:'Regular',centre:'none',weight:'',open:''},cut:{},ext:{},people:[{id:'p1',name:'',role:'Earning head',concern:'',lagna:'',maha:'',antar:'',debil:[],sade:false}],life:{},house:{},chakra:{},inst:{},logs:{},consent:{}});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 const fix=()=>{const b=blank();for(const k in b)if(S[k]==null)S[k]=b[k];if(!Array.isArray(S.people))S.people=[]};fix();
-let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)};
+let saveT,gT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250);clearTimeout(gT);gT=setTimeout(refreshGuide,80)};
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
 const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(a[k]==null||typeof a[k]!=='object')a[k]={};a=a[k]});a[ks[ks.length-1]]=v};
 const num=v=>{const n=parseFloat(v);return isNaN(n)?null:n};
@@ -294,7 +323,7 @@ const VIEWS=['setup','diagnose','priority'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'setup';
   VIEWS.forEach(x=>{$('v-'+x).classList.toggle('hide',x!==v)});
   document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
-  if(v==='diagnose'){renderDGrid();renderZone()}if(v==='priority')renderPriority();window.scrollTo(0,0)}
+  if(v==='diagnose'){renderDGrid();renderZone()}if(v==='priority')renderPriority();refreshGuide();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- setup ---------- */
@@ -329,6 +358,7 @@ function renderPeople(){$('people').innerHTML=S.people.map((p,i)=>{
   ${birthHTML(p,i)}
   <label class="fld">Main concern<input data-pp="${i}.concern" value="${esc(p.concern)}" placeholder="e.g. poor sleep, money stuck"></label>
   <div><span class="muted">Debilitated or heavily afflicted:</span><div class="chips">${GR.map(g=>`<button class="chip" data-db="${i}:${g}" aria-pressed="${(p.debil||[]).includes(g)}">${g}</button>`).join('')}</div></div>
+  <label class="ck" style="padding:6px 10px"><input type="checkbox" data-pp="${i}.noChart" ${p.noChart?'checked':''}><span>No birth details available<small>Skip the horoscope reading for this person; the method still works with less precision</small></span></label>
   <label class="ck" style="padding:6px 10px"><input type="checkbox" data-pp="${i}.sade" ${p.sade?'checked':''}><span>Sade Sati running<small>Re-read the West (Moon) and North-West (Saturn) when it begins or ends</small></span></label>
   <div class="row" style="justify-content:space-between"><span class="muted">${pz.length?'Priority zones from this chart: '+pz.map(z=>Z[z].n).join(', '):'No chart facts yet'}</span>${S.people.length>1?`<button class="b" data-rm="${i}">Remove</button>`:''}</div></div>`}).join('')}
 const jdDate=jd=>new Date((jd-2440587.5)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -391,13 +421,13 @@ $('imp').addEventListener('click',()=>{try{const o=JSON.parse($('impTxt').value)
 function demo(){const d=blank();
   Object.assign(d.home,{label:'Sample: Ravi\'s home (Chapter 10)',type:'Independent house',shape:'L-shaped',years:6,n1:4,n2:6,n3:31,sat:5,ent:92,weight:'S',open:'E'});
   d.cut={SW:'large'};
-  d.people=[{id:'p1',name:'Ravi',role:'Earning head',concern:'Cash tight, irritable, savings slip, poor sleep',lagna:'Mercury',maha:'Mars',antar:'Mercury',debil:[],sade:false},{id:'p2',name:'Sunita',role:'Home-maker',concern:'Poor sleep',lagna:'',maha:'',antar:'',debil:[],sade:false}];
+  d.people=[{id:'p1',name:'Ravi',role:'Earning head',concern:'Cash tight, irritable, savings slip, poor sleep',lagna:'Mercury',maha:'Mars',antar:'Mercury',debil:[],sade:false},{id:'p2',name:'Sunita',role:'Home-maker',concern:'Poor sleep',lagna:'',maha:'',antar:'',debil:[],sade:false,noChart:true}];
   d.life={SE:{p1:3,p2:1},SW:{p1:2,p2:1},W:{p1:2,p2:2},NE:{p1:1},C:{p1:0},E:{p1:0},N:{p1:1},S:{p1:1},NW:{p1:0}};
   const H=(c)=>({checks:c,touched:Object.fromEntries(Object.keys(c).map(k=>[k,true])),sugg:{}});
   d.house={SE:H({enemy:true,clutter:true}),SW:H({enemy:true,cut:true,clutter:true}),W:H({colour:true}),N:H({clutter:true})};
   d.chakra={SE:'tight',SW:'numb',W:'neutral'};d.inst={SE:{b1:5200,b2:5600},SW:{b1:4800,b2:6100,b3:5300}};
   d.logs={sleep:5.5,rested:2,cin:42000,cout:47000,win:3,unused:28,mood:'tired, irritable, worried'};
-  d.consent={med:true,inst:true,priv:true,safe:true};return d}
+  d.consent={med:true,inst:true,priv:true,safe:true};d.started=true;d.home.shapeDone=true;Object.keys(d.house).forEach(z=>d.house[z].confirmed=true);['NE','C','E','S','NW'].forEach(z=>d.house[z]={checks:{},touched:{},sugg:{},confirmed:true});return d}
 let demoArm=false;$('demo').addEventListener('click',()=>{const has=S.people.some(p=>p.name)||Object.keys(S.life).length||S.home.label;
   if(has&&!demoArm){demoArm=true;$('demo').textContent='Tap again to replace your data';setTimeout(()=>{demoArm=false;$('demo').textContent='Load sample home'},4000);return}
   demoArm=false;S=demo();save();initAll();$('demo').textContent='Load sample home';$('ioStat').textContent='Sample loaded. Open Diagnose and Priority to see it; compare with Ravi\'s example in Chapter 10.'});
@@ -446,10 +476,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if
 /* ---------- diagnose ---------- */
 let zone='NE',photos=[],an=null;let sample=null;
 function tileHTML(z,label,bg,tc,pressed){return `<button class="tile" data-k="${z}" aria-pressed="${pressed}" style="--tb:${bg};--tc:${tc}"><b>${Z[z].n}</b><span>${Z[z].g} · ${Z[z].e.split(' ')[0]}</span>${label}</button>`}
-function renderDGrid(){$('dGrid').innerHTML=GRID.map(z=>{const t=total(z);const started=lifeScore(z).v!=null||houseTouched(z)||t.r>0;
-  return tileHTML(z,started?`<span class="pill">${t.t}/9</span>`:'<span></span>',Z[z].hex,Z[z].tc,z===zone)}).join('')}
+function renderDGrid(){$('dGrid').innerHTML=GRID.map(z=>{const t=total(z),st=zoneStatus(z);
+  return tileHTML(z,st.done?`<span class="pill">✓ ${t.t}/9</span>`:st.started?'<span class="pill">started</span>':'<span class="pill" style="opacity:.75">to read</span>',Z[z].hex,Z[z].tc,z===zone)}).join('')}
 $('dGrid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;zone=t.dataset.k;photos=[];an=null;renderDGrid();renderZone();if(innerWidth<900)$('zp').scrollIntoView({behavior:'smooth'})});
-function renderZone(){const z=Z[zone],h=zh(zone),t=total(zone),hr=horo(zone),c=effChecks(zone);
+function renderZone(){const z=Z[zone],h=zh(zone),t=total(zone),hr=horo(zone),c=effChecks(zone),zs=zoneStatus(zone);
   const ppl=S.people.length?S.people:[{id:'h',name:'Household'}];const L=S.life[zone]||{};
   const scan=h.scan;const inst=S.inst[zone]||{};const bv=bovis(zone);
   $('zp').innerHTML=`
@@ -457,12 +487,12 @@ function renderZone(){const z=Z[zone],h=zh(zone),t=total(zone),hr=horo(zone),c=e
   <p class="muted" style="margin:0">${z.gov}</p>
   <div class="sum"><div><b>${t.l}</b><span>Life</span></div><div><b>${t.h}</b><span>House</span></div><div><b>${t.r}</b><span>Horoscope</span></div><div style="border-color:${BANDCOL[band(t.t)]}"><b class="band-${band(t.t)}">${t.t}</b><span>${BANDS[band(t.t)][0]} · of 9</span></div></div>
 
-  <section class="card"><h3>1 · Life reading <small>0–3 each, last three months</small></h3>
+  <section class="card" id="sec-life"><h3>1 · Life reading <small>0–3 each, last three months</small> ${zs.life?'<span class="tag d">✓ done</span>':'<span class="tag a">to do</span>'}</h3>
   <p class="q">${z.q}</p><p class="muted">0 not at all · 1 a little · 2 clearly · 3 strongly and persistently. Score each person separately; the zone takes the highest.</p>
   ${ppl.map(p=>`<div class="per"><span>${esc(p.name||'Person')}</span><div class="seg" role="group" aria-label="Life score for ${esc(p.name||'person')}">${[0,1,2,3].map(v=>`<button data-life="${p.id}:${v}" aria-pressed="${L[p.id]===v}">${v}</button>`).join('')}</div></div>`).join('')}
   </section>
 
-  <section class="card"><h3>2 · House reading <small>one point each, maximum 3</small></h3>
+  <section class="card" id="sec-house"><h3>2 · House reading <small>one point each, maximum 3</small> ${zs.house?'<span class="tag d">✓ done</span>':'<span class="tag a">to do</span>'}</h3>
   ${zone!=='C'?`<details id="faceD" ${faceOpen?'open':''}><summary>Check you are facing the zone</summary><p class="muted">Stand at the centre of the home and point the top of your phone toward this zone. The coloured arc is the ${z.n}.</p><div id="cmpZ"></div></details>`:''}
   <p class="muted" style="margin-top:6px">Photograph the zone (2–5 photos, daylight, no flash) to have the checklist suggested for you, or tick it by hand.</p>
   <div class="row"><label class="b p">Take photo<input type="file" id="cam" accept="image/*" capture="environment"></label><label class="b">Choose photos<input type="file" id="gal" accept="image/*" multiple></label><button class="b" id="anBtn" ${photos.length?'':'disabled'}>Analyse</button><button class="b ${sample?'':'hide'}" id="aiBtn" ${photos.length?'':'disabled'}>AI object check</button></div>
@@ -472,6 +502,7 @@ function renderZone(){const z=Z[zone],h=zh(zone),t=total(zone),hr=horo(zone),c=e
   <div class="checks">${CK.map(([k,tt,s])=>{let sub=s;if(k==='colour')sub=z.en.length?`For ${z.n}: ${z.en.join(' or ')} dominating`:'No enemy colour is listed for this zone';
     const auto=!h.touched[k]&&(h.sugg[k]||autoChecks(zone)[k]);
     return `<label class="ck"><input type="checkbox" data-ck="${k}" ${c[k]?'checked':''}><span>${tt}${auto&&c[k]?`<span class="tag a">${h.sugg[k]?'from scan':'from setup'}</span>`:''}<small>${esc(sub)}</small></span></label>`}).join('')}</div>
+  <div class="row"><button class="b" id="hConfirm" ${h.confirmed?'disabled':''}>${h.confirmed?'✓ House checklist confirmed':'Confirm: I have checked this zone'}</button><span class="muted">Tap this when the ticks above are right, even if none apply.</span></div>
   </section>
 
   <section class="card"><h3>3 · Horoscope reading <small>from Home setup</small></h3>
@@ -479,7 +510,7 @@ function renderZone(){const z=Z[zone],h=zh(zone),t=total(zone),hr=horo(zone),c=e
   <p class="muted">Mahadasha lord +2 · Antardasha lord +1 · debilitated or afflicted +1 · Lagna lord +1, capped at 3. With no chart, this reading is 0 and the method still works with less precision.</p>
   </section>
 
-  <section class="card"><h3>4 · Chakra self-check <small>${z.c}</small></h3>
+  <section class="card" id="sec-chakra"><h3>4 · Chakra self-check <small>${z.c}</small> ${zs.chakra?'<span class="tag d">✓ done</span>':'<span class="tag">optional</span>'}</h3>
   <p class="muted">Sit quietly. Bring attention ${z.cp} and note simply how it feels. This is a meditative observation, not a medical examination.</p>
   <div class="seg" role="group" aria-label="Chakra feeling">${['open','neutral','tight','numb'].map(v=>`<button data-chk="${v}" aria-pressed="${S.chakra[zone]===v}">${v}</button>`).join('')}</div>
   <p class="status">${['tight','numb'].includes(S.chakra[zone])?(t.t>=5?'Matches a high-scoring zone: this strengthens the diagnosis.':'Tight or numb, but the zone is not high-scoring yet. Note it and watch.'):''}</p>
@@ -507,9 +538,10 @@ function scanHTML(s){const z=Z[zone];const top=Object.entries(s.shares||{}).sort
   return `<div style="margin-top:8px">${top.map(([k,v])=>`<div class="bar"><span>${esc(k)}${z.zc.includes(k)?'<span class="tag g">zone</span>':''}${z.en.includes(k)?'<span class="tag r">enemy</span>':''}</span><div class="track"><i style="width:${(v*100).toFixed(1)}%;background:${BK[k]||'#999'}"></i></div><em>${Math.round(v*100)}%</em></div>`).join('')}
   <p class="muted">Light ${Math.round((s.light||0)*100)}% · busyness ${Math.min(100,Math.round((s.busy||0)*400))}%${s.objects&&s.objects.length?' · seen: '+s.objects.map(k=>esc(OBJ[k]||k)+(z.ee.includes(k)?' (enemy here)':'')).join(', '):''}${s.broken&&s.broken.length?' · broken: '+s.broken.map(esc).join('; '):''}</p>${s.notes?`<p class="muted">${esc(s.notes)}</p>`:''}</div>`}
 function bindZone(){
-  const zp=$('zp');
+  const zp=$('zp'),h=zh(zone);
   zp.querySelectorAll('[data-life]').forEach(b=>b.onclick=()=>{const [pid,v]=b.dataset.life.split(':');S.life[zone]=S.life[zone]||{};S.life[zone][pid]=S.life[zone][pid]===+v?null:+v;save();renderZone();renderDGrid()});
   zp.querySelectorAll('[data-ck]').forEach(b=>b.onchange=()=>{const h=zh(zone);h.touched[b.dataset.ck]=true;h.checks[b.dataset.ck]=b.checked;save();renderZone();renderDGrid()});
+  if($('hConfirm'))$('hConfirm').onclick=()=>{h.confirmed=true;save();renderZone();renderDGrid()};
   zp.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{S.chakra[zone]=S.chakra[zone]===b.dataset.chk?'':b.dataset.chk;save();renderZone()});
   zp.querySelectorAll('[data-p]').forEach(el=>{el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{const o=$('instOut');if(o)o.textContent=instText()})});
   const i=TAG.indexOf(zone);$('prevZ').onclick=()=>go(TAG[(i+8)%9]);$('nextZ').onclick=()=>go(TAG[(i+1)%9]);
@@ -593,6 +625,54 @@ $('cpSum').addEventListener('click',()=>copy(summary(),'Summary copied. Paste it
 $('cpJson').addEventListener('click',()=>copy(readingsJSON(),'Readings copied in the shared reading format.'));
 $('pGrid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){zone=t.dataset.k;location.hash='diagnose'}});
 
+/* ---------- guidance ---------- */
+const LOTUS='<svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="var(--btn)"/><g fill="#f2b705"><path d="M26 12c5 6 5 14 0 20c-5-6-5-14 0-20z"/><path d="M13 24c7 0 12 4 13 9c-7 1-12-3-13-9z" opacity=".85"/><path d="M39 24c-7 0-12 4-13 9c7 1 12-3 13-9z" opacity=".85"/></g><path d="M14 36h24" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
+function pIds(){return S.people.length?S.people.map(p=>p.id):['h']}
+function zoneStatus(z){const L=S.life[z]||{},life=pIds().some(id=>L[id]!=null),h=S.house[z],house=!!(h&&(h.confirmed||Object.keys(h.touched||{}).length||h.scan)),chakra=!!S.chakra[z];
+  return{life,house,chakra,done:life&&house,started:life||house||chakra}}
+function setupItems(){const h=S.home,rs=[h.n1,h.n2,h.n3].filter(v=>num(v)!=null).length,named=S.people.filter(p=>p.name&&p.name.trim()),noChart=named.find(p=>!p.maha&&!p.noChart);
+  return[
+  {k:'home',label:'Name the home',done:!!(h.label&&h.label.trim()),go:'c-home',title:'Name the home',text:'Give it a label such as "Sharma flat, Pune" and pick its type.',why:'Keeps reports and backups easy to tell apart.'},
+  {k:'north',label:'Capture North',done:rs>=2,go:'c-north',title:rs?`Take compass reading ${rs+1} of 3`:'Capture North',text:rs?'Move to a different spot, ideally outdoors or at the main door, point the phone along the same long wall and save the next reading.':'Stand at the centre of the home, hold the phone flat away from metal, point it along a long wall and tap "Save as reading 1".',why:'Every zone depends on North. Steel and wiring can pull one reading off by 10–40°, so the book asks for three.'},
+  {k:'shape',label:'Mark the shape',done:!!(h.shapeDone||Object.values(S.cut).some(Boolean)||Object.values(S.ext).some(Boolean)),go:'c-shape',title:'Mark the shape of the home',text:'Mark any corner that is missing (cut) or sticks out (extension), or tap "My home is a plain rectangle".',why:'A cut of more than one-third weakens that zone and adds a point to its house score.'},
+  {k:'people',label:'Add the household',done:named.length>0,go:'c-people',title:'Add who lives here',text:'Start with the earning head and the home-maker. Each person scores the life questions separately.',why:'The zone takes the highest score in the family.'},
+  {k:'charts',label:'Birth charts',done:named.length>0&&!noChart,go:'c-people',title:noChart?`Add ${noChart.name}'s birth details`:'Add birth details',text:'Enter date, time and place of birth, then tap "Calculate chart". If they are not known, tick "No birth details available".',why:'The running Dasha lord decides which zones matter most right now (Chapter 3).'},
+  {k:'consent',label:'Consent',done:CONSENT.every(([k])=>S.consent[k]),go:'c-consent',title:'Tick the consent and limits boxes',text:'Read the four statements with the client and tick each one.',why:'Vastu goes alongside medical, legal and financial care, never instead of it.'}]}
+function nextZone(){const cur=zoneStatus(zone);if(!cur.done)return zone;return TAG.find(z=>!zoneStatus(z).done)}
+function refreshGuide(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'setup';
+  const items=setupItems(),sDone=items.filter(i=>i.done).length,zDone=TAG.filter(z=>zoneStatus(z).done).length;
+  $('b-setup').textContent=sDone===items.length?'✓':`${sDone}/${items.length}`;$('b-diagnose').textContent=zDone===9?'✓':`${zDone}/9`;$('b-priority').textContent=zDone===9?'ready':zDone?'draft':'';
+  const prog=(n,d)=>`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${d}" aria-valuenow="${n}"><i style="width:${Math.round(n/d*100)}%"></i></div>`;
+  const empty=!S.started&&!(S.home.label||'').trim()&&![S.home.n1,S.home.n2,S.home.n3].some(x=>num(x)!=null)&&!S.people.some(p=>p.name);
+  let h='';
+  if(empty&&v==='setup'){h=`${LOTUS}<p class="k">Namaste</p><h3>Let's read your home in three steps</h3>
+    <p>Allow about 45 minutes for a first reading. Everything saves as you go, so you can stop and come back.</p>
+    <div class="wsteps"><div><b>1 · Set up</b>Find true North, mark the shape, add the family and their charts.</div><div><b>2 · Diagnose</b>Visit each of the 9 zones: answer one life question and check the room.</div><div><b>3 · Priority</b>See which zones to correct first, highest score out of 9.</div></div>
+    <div class="row"><button class="b p" data-act="start">Start with my home</button><button class="b" data-act="demo">Try the sample home first</button></div>`}
+  else if(v==='setup'){const nx=items.find(i=>!i.done);
+    h=`${LOTUS}<p class="k">Step 1 of 3 · Home setup · ${sDone} of ${items.length} done</p>`+(nx?`<h3>${esc(nx.title)}</h3><p>${esc(nx.text)}</p><p class="why">Why: ${esc(nx.why)}</p><div class="row"><button class="b p" data-card="${nx.go}">Show me</button>${nx.k==='charts'||nx.k==='consent'?'':`<a class="b" href="#diagnose" style="text-decoration:none">Skip to the zones</a>`}</div>`
+      :`<h3>Setup complete</h3><p>North, shape, household and consent are in place. Next, read each of the nine zones.</p><div class="row"><a class="b p" href="#diagnose" style="text-decoration:none">Start diagnosing →</a></div>`)
+      +prog(sDone,items.length)+`<ul class="clist">${items.map(i=>`<li><button class="${i.done?'ok':i===nx?'cur':''}" data-card="${i.go}">${i.done?'✓':'○'} ${esc(i.label)}</button></li>`).join('')}</ul>`}
+  else if(v==='diagnose'){const nz=nextZone();
+    if(!nz)h=`${LOTUS}<p class="k">Step 2 of 3 · Diagnose · 9 of 9 zones read</p><h3>All nine zones are read</h3><p>The priority scores are ready.</p><div class="row"><a class="b p" href="#priority" style="text-decoration:none">See where to begin →</a></div>`;
+    else{const st=zoneStatus(nz),Zn=Z[nz].n,part=!st.life?['sec-life','answer the life question','score how strongly it describes each person over the last three months']:['sec-house','check the house','photograph the zone or tick the checklist by hand, then tap Confirm'];
+      h=`${LOTUS}<p class="k">Step 2 of 3 · Diagnose · ${zDone} of 9 zones read</p><h3>${nz===zone?'This zone':esc(Zn)}: ${part[1]}</h3><p>${nz===zone?part[2][0].toUpperCase()+part[2].slice(1):`Open the ${esc(Zn)} and ${part[2]}`}.${st.chakra?'':' The chakra self-check is optional but strengthens the reading.'}</p>
+      <div class="row"><button class="b p" data-zone="${nz}:${part[0]}">${nz===zone?'Show me':'Open '+esc(Zn)}</button>${zDone>=3?'<a class="b" href="#priority" style="text-decoration:none">Preview priority</a>':''}</div>`
+      +prog(zDone,9)+`<ul class="clist">${TAG.map(z=>{const s=zoneStatus(z);return `<li><button class="${s.done?'ok':z===nz?'cur':''}" data-zone="${z}:sec-life">${s.done?'✓':s.started?'◐':'○'} ${Z[z].n}</button></li>`}).join('')}</ul>`}}
+  else{const nz=TAG.find(z=>!zoneStatus(z).done);
+    h=nz?`${LOTUS}<p class="k">Step 3 of 3 · Priority · draft</p><h3>${9-zDone} zone${9-zDone>1?'s':''} still to read</h3><p>The ranking below may change once every zone is read. Next: the ${esc(Z[nz].n)}.</p><div class="row"><button class="b p" data-zone="${nz}:sec-life">Read the ${esc(Z[nz].n)}</button></div>`+prog(zDone,9)
+      :`${LOTUS}<p class="k">Step 3 of 3 · Priority · complete</p><h3>Your reading is complete</h3><p>Work on at most three zones at a time, starting with the first card below. Share the summary with Dr Shukla before starting corrections.</p><div class="row"><button class="b p" data-act="share">Copy summary for WhatsApp</button></div><p class="why">Next update: full correction plans, the 40-day cycle and Dasha reminders.</p>`}
+  $('coach').innerHTML=h}
+function flash(el){if(!el)return;el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');el.scrollIntoView({behavior:'smooth',block:'start'})}
+function goCard(id){if(location.hash!=='#setup'){location.hash='setup';setTimeout(()=>flash($(id)),150)}else flash($(id))}
+function goZone(z,sec){zone=z;photos=[];an=null;if(location.hash!=='#diagnose'){location.hash='diagnose';setTimeout(()=>flash($(sec)),150)}else{renderDGrid();renderZone();refreshGuide();flash($(sec))}}
+$('coach').addEventListener('click',e=>{const c=e.target.closest('[data-card]');if(c)return goCard(c.dataset.card);
+  const zz=e.target.closest('[data-zone]');if(zz){const [z,sec]=zz.dataset.zone.split(':');return goZone(z,sec)}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='start'){S.started=true;save();refreshGuide();goCard('c-home')}
+  if(a.dataset.act==='demo'){S=demo();save();initAll();$('ioStat').textContent='Sample loaded: Ravi\'s home from Chapter 10.'}
+  if(a.dataset.act==='share'){try{navigator.clipboard.writeText(summary()).then(()=>{a.textContent='✓ Copied'},()=>{a.textContent='Copy blocked'})}catch(err){a.textContent='Copy not available'}}});
+$('plainRect').addEventListener('click',()=>{S.home.shapeDone=true;S.cut={};S.ext={};save();bindFields();document.querySelectorAll('#cutTable select').forEach(x=>x.value='');$('plainMsg').textContent='✓ Noted: no cuts or extensions.'});
 function initAll(){renderCuts();renderPeople();renderConsent();bindFields();northOut();compass($('cmpN'),{});route()}
 initAll();
 if(window.claude&&typeof claude.use==='function'){claude.use('sample').then(s=>{if(s){sample=s;const b=$('aiBtn');if(b)b.classList.remove('hide')}}).catch(()=>{})}

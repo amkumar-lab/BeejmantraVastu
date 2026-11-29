@@ -1,0 +1,710 @@
+{
+ "meta": {
+  "about": "Sidereal sign changes (Lahiri ayanamsa) of the slow grahas, for Beejmantra Vastu re-read triggers (Chapter 16).",
+  "engine": "Kundali engine v1 (shared with Kundali Studio): Schlyter elements with perturbations; Rahu/Ketu = mean node",
+  "range": "2025-01-01 to 2050-12-31",
+  "timezone": "IST (UTC+05:30)",
+  "accuracy": "Dates checked against Drik Panchang, Jagannatha Hora and other published Lahiri tables (Nov 2026): every checked date agrees; times differ by about 1-4 hours, up to ~10 hours when a planet is near a retrograde station. Use the date, treat the time as approximate.",
+  "ketu": "Ketu always enters the sign opposite Rahu at the same moment.",
+  "generated": "2026-11-29"
+ },
+ "Saturn": [
+  {
+   "date": "2025-03-29",
+   "time_ist_approx": "22:52",
+   "from": "Aquarius",
+   "to": "Pisces",
+   "motion": "direct"
+  },
+  {
+   "date": "2027-06-03",
+   "time_ist_approx": "09:34",
+   "from": "Pisces",
+   "to": "Aries",
+   "motion": "direct"
+  },
+  {
+   "date": "2027-10-20",
+   "time_ist_approx": "01:41",
+   "from": "Aries",
+   "to": "Pisces",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2028-02-23",
+   "time_ist_approx": "18:28",
+   "from": "Pisces",
+   "to": "Aries",
+   "motion": "direct"
+  },
+  {
+   "date": "2029-08-08",
+   "time_ist_approx": "20:45",
+   "from": "Aries",
+   "to": "Taurus",
+   "motion": "direct"
+  },
+  {
+   "date": "2029-10-05",
+   "time_ist_approx": "07:29",
+   "from": "Taurus",
+   "to": "Aries",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2030-04-17",
+   "time_ist_approx": "07:40",
+   "from": "Aries",
+   "to": "Taurus",
+   "motion": "direct"
+  },
+  {
+   "date": "2032-05-31",
+   "time_ist_approx": "00:15",
+   "from": "Taurus",
+   "to": "Gemini",
+   "motion": "direct"
+  },
+  {
+   "date": "2034-07-13",
+   "time_ist_approx": "01:46",
+   "from": "Gemini",
+   "to": "Cancer",
+   "motion": "direct"
+  },
+  {
+   "date": "2036-08-27",
+   "time_ist_approx": "20:41",
+   "from": "Cancer",
+   "to": "Leo",
+   "motion": "direct"
+  },
+  {
+   "date": "2038-10-22",
+   "time_ist_approx": "20:35",
+   "from": "Leo",
+   "to": "Virgo",
+   "motion": "direct"
+  },
+  {
+   "date": "2039-04-05",
+   "time_ist_approx": "09:40",
+   "from": "Virgo",
+   "to": "Leo",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2039-07-13",
+   "time_ist_approx": "08:47",
+   "from": "Leo",
+   "to": "Virgo",
+   "motion": "direct"
+  },
+  {
+   "date": "2041-09-26",
+   "time_ist_approx": "08:09",
+   "from": "Virgo",
+   "to": "Libra",
+   "motion": "direct"
+  },
+  {
+   "date": "2043-12-12",
+   "time_ist_approx": "03:01",
+   "from": "Libra",
+   "to": "Scorpio",
+   "motion": "direct"
+  },
+  {
+   "date": "2044-06-22",
+   "time_ist_approx": "21:33",
+   "from": "Scorpio",
+   "to": "Libra",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2044-08-30",
+   "time_ist_approx": "11:20",
+   "from": "Libra",
+   "to": "Scorpio",
+   "motion": "direct"
+  },
+  {
+   "date": "2046-12-08",
+   "time_ist_approx": "03:26",
+   "from": "Scorpio",
+   "to": "Sagittarius",
+   "motion": "direct"
+  },
+  {
+   "date": "2049-03-06",
+   "time_ist_approx": "23:20",
+   "from": "Sagittarius",
+   "to": "Capricorn",
+   "motion": "direct"
+  },
+  {
+   "date": "2049-07-09",
+   "time_ist_approx": "19:32",
+   "from": "Capricorn",
+   "to": "Sagittarius",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2049-12-04",
+   "time_ist_approx": "03:49",
+   "from": "Sagittarius",
+   "to": "Capricorn",
+   "motion": "direct"
+  }
+ ],
+ "Jupiter": [
+  {
+   "date": "2025-05-14",
+   "time_ist_approx": "21:09",
+   "from": "Taurus",
+   "to": "Gemini",
+   "motion": "direct"
+  },
+  {
+   "date": "2025-10-18",
+   "time_ist_approx": "16:34",
+   "from": "Gemini",
+   "to": "Cancer",
+   "motion": "direct"
+  },
+  {
+   "date": "2025-12-05",
+   "time_ist_approx": "19:01",
+   "from": "Cancer",
+   "to": "Gemini",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2026-06-02",
+   "time_ist_approx": "01:02",
+   "from": "Gemini",
+   "to": "Cancer",
+   "motion": "direct"
+  },
+  {
+   "date": "2026-10-31",
+   "time_ist_approx": "11:33",
+   "from": "Cancer",
+   "to": "Leo",
+   "motion": "direct"
+  },
+  {
+   "date": "2027-01-24",
+   "time_ist_approx": "23:49",
+   "from": "Leo",
+   "to": "Cancer",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2027-06-26",
+   "time_ist_approx": "05:14",
+   "from": "Cancer",
+   "to": "Leo",
+   "motion": "direct"
+  },
+  {
+   "date": "2027-11-26",
+   "time_ist_approx": "19:34",
+   "from": "Leo",
+   "to": "Virgo",
+   "motion": "direct"
+  },
+  {
+   "date": "2028-02-28",
+   "time_ist_approx": "16:28",
+   "from": "Virgo",
+   "to": "Leo",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2028-07-24",
+   "time_ist_approx": "15:33",
+   "from": "Leo",
+   "to": "Virgo",
+   "motion": "direct"
+  },
+  {
+   "date": "2028-12-26",
+   "time_ist_approx": "14:32",
+   "from": "Virgo",
+   "to": "Libra",
+   "motion": "direct"
+  },
+  {
+   "date": "2029-03-29",
+   "time_ist_approx": "12:11",
+   "from": "Libra",
+   "to": "Virgo",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2029-08-25",
+   "time_ist_approx": "00:17",
+   "from": "Virgo",
+   "to": "Libra",
+   "motion": "direct"
+  },
+  {
+   "date": "2030-01-25",
+   "time_ist_approx": "01:41",
+   "from": "Libra",
+   "to": "Scorpio",
+   "motion": "direct"
+  },
+  {
+   "date": "2030-05-01",
+   "time_ist_approx": "13:39",
+   "from": "Scorpio",
+   "to": "Libra",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2030-09-23",
+   "time_ist_approx": "00:51",
+   "from": "Libra",
+   "to": "Scorpio",
+   "motion": "direct"
+  },
+  {
+   "date": "2031-02-17",
+   "time_ist_approx": "13:56",
+   "from": "Scorpio",
+   "to": "Sagittarius",
+   "motion": "direct"
+  },
+  {
+   "date": "2031-06-14",
+   "time_ist_approx": "03:54",
+   "from": "Sagittarius",
+   "to": "Scorpio",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2031-10-15",
+   "time_ist_approx": "14:28",
+   "from": "Scorpio",
+   "to": "Sagittarius",
+   "motion": "direct"
+  },
+  {
+   "date": "2032-03-05",
+   "time_ist_approx": "13:00",
+   "from": "Sagittarius",
+   "to": "Capricorn",
+   "motion": "direct"
+  },
+  {
+   "date": "2032-08-12",
+   "time_ist_approx": "19:10",
+   "from": "Capricorn",
+   "to": "Sagittarius",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2032-10-23",
+   "time_ist_approx": "20:56",
+   "from": "Sagittarius",
+   "to": "Capricorn",
+   "motion": "direct"
+  },
+  {
+   "date": "2033-03-18",
+   "time_ist_approx": "01:51",
+   "from": "Capricorn",
+   "to": "Aquarius",
+   "motion": "direct"
+  },
+  {
+   "date": "2034-03-28",
+   "time_ist_approx": "05:37",
+   "from": "Aquarius",
+   "to": "Pisces",
+   "motion": "direct"
+  },
+  {
+   "date": "2035-04-06",
+   "time_ist_approx": "12:12",
+   "from": "Pisces",
+   "to": "Aries",
+   "motion": "direct"
+  },
+  {
+   "date": "2036-04-15",
+   "time_ist_approx": "04:17",
+   "from": "Aries",
+   "to": "Taurus",
+   "motion": "direct"
+  },
+  {
+   "date": "2036-09-10",
+   "time_ist_approx": "00:33",
+   "from": "Taurus",
+   "to": "Gemini",
+   "motion": "direct"
+  },
+  {
+   "date": "2036-11-17",
+   "time_ist_approx": "03:00",
+   "from": "Gemini",
+   "to": "Taurus",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2037-04-26",
+   "time_ist_approx": "15:17",
+   "from": "Taurus",
+   "to": "Gemini",
+   "motion": "direct"
+  },
+  {
+   "date": "2037-09-16",
+   "time_ist_approx": "14:31",
+   "from": "Gemini",
+   "to": "Cancer",
+   "motion": "direct"
+  },
+  {
+   "date": "2038-01-17",
+   "time_ist_approx": "16:44",
+   "from": "Cancer",
+   "to": "Gemini",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2038-05-11",
+   "time_ist_approx": "18:52",
+   "from": "Gemini",
+   "to": "Cancer",
+   "motion": "direct"
+  },
+  {
+   "date": "2038-10-07",
+   "time_ist_approx": "12:39",
+   "from": "Cancer",
+   "to": "Leo",
+   "motion": "direct"
+  },
+  {
+   "date": "2039-03-03",
+   "time_ist_approx": "19:32",
+   "from": "Leo",
+   "to": "Cancer",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2039-06-02",
+   "time_ist_approx": "03:11",
+   "from": "Cancer",
+   "to": "Leo",
+   "motion": "direct"
+  },
+  {
+   "date": "2039-11-04",
+   "time_ist_approx": "05:22",
+   "from": "Leo",
+   "to": "Virgo",
+   "motion": "direct"
+  },
+  {
+   "date": "2040-04-06",
+   "time_ist_approx": "12:10",
+   "from": "Virgo",
+   "to": "Leo",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2040-06-29",
+   "time_ist_approx": "13:54",
+   "from": "Leo",
+   "to": "Virgo",
+   "motion": "direct"
+  },
+  {
+   "date": "2040-12-03",
+   "time_ist_approx": "19:41",
+   "from": "Virgo",
+   "to": "Libra",
+   "motion": "direct"
+  },
+  {
+   "date": "2041-05-06",
+   "time_ist_approx": "19:27",
+   "from": "Libra",
+   "to": "Virgo",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2041-07-31",
+   "time_ist_approx": "03:25",
+   "from": "Virgo",
+   "to": "Libra",
+   "motion": "direct"
+  },
+  {
+   "date": "2042-01-02",
+   "time_ist_approx": "11:24",
+   "from": "Libra",
+   "to": "Scorpio",
+   "motion": "direct"
+  },
+  {
+   "date": "2042-06-10",
+   "time_ist_approx": "03:20",
+   "from": "Scorpio",
+   "to": "Libra",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2042-08-28",
+   "time_ist_approx": "04:33",
+   "from": "Libra",
+   "to": "Scorpio",
+   "motion": "direct"
+  },
+  {
+   "date": "2043-01-27",
+   "time_ist_approx": "19:46",
+   "from": "Scorpio",
+   "to": "Sagittarius",
+   "motion": "direct"
+  },
+  {
+   "date": "2043-07-30",
+   "time_ist_approx": "03:33",
+   "from": "Sagittarius",
+   "to": "Scorpio",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2043-09-11",
+   "time_ist_approx": "20:03",
+   "from": "Scorpio",
+   "to": "Sagittarius",
+   "motion": "direct"
+  },
+  {
+   "date": "2044-02-16",
+   "time_ist_approx": "10:25",
+   "from": "Sagittarius",
+   "to": "Capricorn",
+   "motion": "direct"
+  },
+  {
+   "date": "2045-03-02",
+   "time_ist_approx": "00:09",
+   "from": "Capricorn",
+   "to": "Aquarius",
+   "motion": "direct"
+  },
+  {
+   "date": "2046-03-13",
+   "time_ist_approx": "01:06",
+   "from": "Aquarius",
+   "to": "Pisces",
+   "motion": "direct"
+  },
+  {
+   "date": "2047-03-21",
+   "time_ist_approx": "21:19",
+   "from": "Pisces",
+   "to": "Aries",
+   "motion": "direct"
+  },
+  {
+   "date": "2047-08-18",
+   "time_ist_approx": "20:33",
+   "from": "Aries",
+   "to": "Taurus",
+   "motion": "direct"
+  },
+  {
+   "date": "2047-10-11",
+   "time_ist_approx": "06:31",
+   "from": "Taurus",
+   "to": "Aries",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2048-03-28",
+   "time_ist_approx": "09:34",
+   "from": "Aries",
+   "to": "Taurus",
+   "motion": "direct"
+  },
+  {
+   "date": "2048-08-13",
+   "time_ist_approx": "03:26",
+   "from": "Taurus",
+   "to": "Gemini",
+   "motion": "direct"
+  },
+  {
+   "date": "2048-12-27",
+   "time_ist_approx": "19:17",
+   "from": "Gemini",
+   "to": "Taurus",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2049-04-03",
+   "time_ist_approx": "13:37",
+   "from": "Taurus",
+   "to": "Gemini",
+   "motion": "direct"
+  },
+  {
+   "date": "2049-08-27",
+   "time_ist_approx": "14:38",
+   "from": "Gemini",
+   "to": "Cancer",
+   "motion": "direct"
+  },
+  {
+   "date": "2050-03-07",
+   "time_ist_approx": "20:03",
+   "from": "Cancer",
+   "to": "Gemini",
+   "motion": "retrograde"
+  },
+  {
+   "date": "2050-04-02",
+   "time_ist_approx": "07:05",
+   "from": "Gemini",
+   "to": "Cancer",
+   "motion": "direct"
+  },
+  {
+   "date": "2050-09-19",
+   "time_ist_approx": "11:48",
+   "from": "Cancer",
+   "to": "Leo",
+   "motion": "direct"
+  }
+ ],
+ "Rahu": [
+  {
+   "date": "2025-05-18",
+   "time_ist_approx": "19:34",
+   "from": "Pisces",
+   "to": "Aquarius",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2026-12-05",
+   "time_ist_approx": "22:32",
+   "from": "Aquarius",
+   "to": "Capricorn",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2028-06-24",
+   "time_ist_approx": "01:30",
+   "from": "Capricorn",
+   "to": "Sagittarius",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2030-01-11",
+   "time_ist_approx": "04:27",
+   "from": "Sagittarius",
+   "to": "Scorpio",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2031-07-31",
+   "time_ist_approx": "07:25",
+   "from": "Scorpio",
+   "to": "Libra",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2033-02-16",
+   "time_ist_approx": "10:23",
+   "from": "Libra",
+   "to": "Virgo",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2034-09-05",
+   "time_ist_approx": "13:20",
+   "from": "Virgo",
+   "to": "Leo",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2036-03-24",
+   "time_ist_approx": "16:18",
+   "from": "Leo",
+   "to": "Cancer",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2037-10-11",
+   "time_ist_approx": "19:16",
+   "from": "Cancer",
+   "to": "Gemini",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2039-04-30",
+   "time_ist_approx": "22:14",
+   "from": "Gemini",
+   "to": "Taurus",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2040-11-17",
+   "time_ist_approx": "01:12",
+   "from": "Taurus",
+   "to": "Aries",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2042-06-06",
+   "time_ist_approx": "04:09",
+   "from": "Aries",
+   "to": "Pisces",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2043-12-24",
+   "time_ist_approx": "07:07",
+   "from": "Pisces",
+   "to": "Aquarius",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2045-07-12",
+   "time_ist_approx": "10:05",
+   "from": "Aquarius",
+   "to": "Capricorn",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2047-01-29",
+   "time_ist_approx": "13:03",
+   "from": "Capricorn",
+   "to": "Sagittarius",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2048-08-17",
+   "time_ist_approx": "16:01",
+   "from": "Sagittarius",
+   "to": "Scorpio",
+   "motion": "(always backward)"
+  },
+  {
+   "date": "2050-03-06",
+   "time_ist_approx": "18:59",
+   "from": "Scorpio",
+   "to": "Libra",
+   "motion": "(always backward)"
+  }
+ ]
+}
